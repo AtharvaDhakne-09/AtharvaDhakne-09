@@ -61,18 +61,29 @@ const SHARED_CSS = `
   .ps-4 { animation-delay: 1.2s; }
 `;
 
-function generateProjects(theme, data) {
+const PROJECTS_PER_PAGE = 4;
+
+function paginateProjects(projects, perPage = PROJECTS_PER_PAGE) {
+  const pages = [];
+  const list = projects || [];
+  for (let i = 0; i < list.length; i += perPage) {
+    pages.push(list.slice(i, i + perPage));
+  }
+  return pages.length ? pages : [[]];
+}
+
+function generateProjectsPage(theme, pageProjects, pageIndex, totalPages) {
   const width = 840;
-  const height = 296;
-  const projects = (data.projects || []).slice(0, 4);
   const cardW = 392;
   const cardH = 104;
   const gapX = 16;
   const gapY = 14;
   const startX = 20;
   const startY = 54;
+  const rows = Math.max(1, Math.ceil(pageProjects.length / 2));
+  const height = startY + rows * cardH + Math.max(0, rows - 1) * gapY + 20;
 
-  const cards = projects.map((p, idx) => {
+  const cards = pageProjects.map((p, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const x = startX + col * (cardW + gapX);
@@ -81,33 +92,18 @@ function generateProjects(theme, data) {
   });
 
   const body = `
-  ${cardHeader(theme, 'featured.projects --top 4', 'CLICK TO OPEN REPO', width)}
+  ${cardHeader(theme, `featured.projects --page ${pageIndex + 1}/${totalPages}`, 'CLICK TO OPEN REPO', width)}
   ${cards.join('\n  ')}
   `;
 
   return wrapSvg({
     width,
     height,
-    title: 'Featured Projects',
+    title: `Featured Projects (page ${pageIndex + 1} of ${totalPages})`,
     css: SHARED_CSS,
     body,
     theme,
   });
 }
 
-function generateSingleProject(theme, project, idx) {
-  const width = 414;
-  const height = 114;
-  const body = renderProjectCardContent(theme, project, 6, 6, width - 12, height - 12, idx);
-
-  return wrapSvg({
-    width,
-    height,
-    title: `Project: ${project.name}`,
-    css: SHARED_CSS,
-    body,
-    theme,
-  });
-}
-
-module.exports = { generateProjects, generateSingleProject };
+module.exports = { paginateProjects, generateProjectsPage, PROJECTS_PER_PAGE };

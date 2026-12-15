@@ -2,22 +2,24 @@
 
 const { esc, truncate, wrapSvg, cardHeader } = require('../lib/themes');
 
-// Crisp self-contained vector badges/monograms for tools (zero external URLs)
+// Crisp self-contained vector badges/monograms for domain skills (zero external URLs)
 const TOOL_ICONS = {
-  ts: { bg: '#3178c6', fg: '#ffffff', glyph: 'TS' },
-  js: { bg: '#f7df1e', fg: '#1f2328', glyph: 'JS' },
-  node: { bg: '#339933', fg: '#ffffff', glyph: 'NJS' },
+  sec: { bg: '#dc2626', fg: '#ffffff', glyph: 'SEC' },
+  cybersecurity: { bg: '#dc2626', fg: '#ffffff', glyph: 'SEC' },
+  ai: { bg: '#7c3aed', fg: '#ffffff', glyph: 'AI' },
+  'ai / ml': { bg: '#7c3aed', fg: '#ffffff', glyph: 'AI' },
+  agt: { bg: '#0d9488', fg: '#ffffff', glyph: 'AGT' },
+  'agentic ai': { bg: '#0d9488', fg: '#ffffff', glyph: 'AGT' },
+  cld: { bg: '#0284c7', fg: '#ffffff', glyph: 'CLD' },
+  cloud: { bg: '#0284c7', fg: '#ffffff', glyph: 'CLD' },
+  py: { bg: '#3776ab', fg: '#ffd43b', glyph: 'PY' },
   python: { bg: '#3776ab', fg: '#ffd43b', glyph: 'PY' },
-  react: { bg: '#20232a', fg: '#61dafb', glyph: '⚛' },
-  nextjs: { bg: '#111111', fg: '#ffffff', glyph: 'N▲' },
-  docker: { bg: '#2496ed', fg: '#ffffff', glyph: 'DK' },
-  postgres: { bg: '#336791', fg: '#ffffff', glyph: 'PG' },
-  git: { bg: '#f05032', fg: '#ffffff', glyph: 'GIT' },
-  linux: { bg: '#333333', fg: '#fcc624', glyph: 'LNX' },
-  graphql: { bg: '#e10098', fg: '#ffffff', glyph: 'GQL' },
-  aws: { bg: '#232f3e', fg: '#ff9900', glyph: 'AWS' },
-  go: { bg: '#00add8', fg: '#ffffff', glyph: 'GO' },
-  rust: { bg: '#dea584', fg: '#1f2328', glyph: 'RS' },
+  lnx: { bg: '#334155', fg: '#facc15', glyph: 'LNX' },
+  linux: { bg: '#334155', fg: '#facc15', glyph: 'LNX' },
+  dkr: { bg: '#2496ed', fg: '#ffffff', glyph: 'DKR' },
+  docker: { bg: '#2496ed', fg: '#ffffff', glyph: 'DKR' },
+  net: { bg: '#ea580c', fg: '#ffffff', glyph: 'NET' },
+  networking: { bg: '#ea580c', fg: '#ffffff', glyph: 'NET' },
 };
 
 function generateStack(theme, data) {
@@ -41,10 +43,11 @@ function generateStack(theme, data) {
 
     const iconKey = String(tool.icon || tool.name || '').toLowerCase();
     const meta = TOOL_ICONS[iconKey] || {
-      bg: theme.greens[3],
+      bg: tool.color || theme.greens[3],
       fg: '#ffffff',
-      glyph: String(tool.name || 'DEV').slice(0, 3).toUpperCase(),
+      glyph: String(tool.badge || tool.name || 'DEV').slice(0, 3).toUpperCase(),
     };
+    const badgeGlyph = String(tool.badge || meta.glyph);
 
     const level = Math.max(1, Math.min(5, Number(tool.level) || 4));
     const squares = Array.from({ length: 5 }, (_, s) => {
@@ -56,7 +59,7 @@ function generateStack(theme, data) {
     <g class="stack-tile st-${i}">
       <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
       <rect x="${x + 10}" y="${y + 11}" width="40" height="40" rx="7" fill="${meta.bg}"/>
-      <text x="${x + 30}" y="${y + 36}" font-size="${meta.glyph.length > 2 ? 12 : 15}" font-weight="800" text-anchor="middle" fill="${meta.fg}" class="mono">${esc(meta.glyph)}</text>
+      <text x="${x + 30}" y="${y + 36}" font-size="${badgeGlyph.length > 2 ? 12 : 15}" font-weight="800" text-anchor="middle" fill="${meta.fg}" class="mono">${esc(badgeGlyph)}</text>
       <text x="${x + 60}" y="${y + 27}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(tool.name, 14))}</text>
       ${squares}
     </g>`;
@@ -85,7 +88,7 @@ function generateStack(theme, data) {
   `;
 
   const body = `
-  ${cardHeader(theme, 'tech.stack --blocks', `${stack.length} TOOLS`, width)}
+  ${cardHeader(theme, 'tech.stack --blocks', `${stack.length} SKILLS`, width)}
   ${blocks.join('\n')}
   `;
 

@@ -115,39 +115,6 @@ function buildFallbackCalendar(username, fallbackStreak) {
   };
 }
 
-function normalizeLanguagePercentages(langBytes) {
-  const entries = Object.entries(langBytes)
-    .filter(([, bytes]) => bytes > 0)
-    .sort((a, b) => b[1] - a[1]);
-
-  if (!entries.length) return null;
-
-  const totalBytes = entries.reduce((s, [, b]) => s + b, 0);
-  const top = entries.slice(0, 4);
-  const restBytes = entries.slice(4).reduce((s, [, b]) => s + b, 0);
-  if (restBytes > 0) top.push(['Other', restBytes]);
-
-  // Largest-remainder rounding so percentages sum strictly to 100
-  const raw = top.map(([name, bytes]) => {
-    const exact = (bytes / totalBytes) * 100;
-    return { name, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
-  });
-
-  let remaining = 100 - raw.reduce((s, r) => s + r.floor, 0);
-  const byRem = [...raw].sort((a, b) => b.rem - a.rem);
-  for (let i = 0; i < remaining; i++) {
-    byRem[i % byRem.length].floor += 1;
-  }
-
-  return raw
-    .filter((r) => r.floor > 0)
-    .map((r) => ({
-      name: r.name,
-      percent: r.floor,
-      color: LANG_COLORS[r.name] || '#8b949e',
-    }));
-}
-
 async function fetchJson(url, headers = {}) {
   const res = await fetch(url, {
     headers: {
@@ -163,20 +130,24 @@ async function fetchJson(url, headers = {}) {
   return res.json();
 }
 
+function fetchGitHubDataDefault(config) {
+  return {
+    calendar: buildFallbackCalendar(config.username, config.fallbackStreak),
+    projects: [...(config.projects || [])],
+    avatarBuffer: null,
+    source: 'fallback-config',
+  };
+}
+
 async function fetchGitHubData(config) {
   const username = config.username;
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-  let stats = { ...config.fallbackStats };
-  let languages = [...config.fallbackLanguages];
-  let calendar = buildFallbackCalendar(username, config.fallbackStreak);
-  let projects = [...config.projects];
-  let avatarBuffer = null;
-  let source = 'fallback-config';
+  let { calendar, projects, avatarBuffer, source } = fetchGitHubDataDefault(config);
 
   if (!username) {
-    return { stats, languages, calendar, projects, avatarBuffer, source };
+    return { calendar, projects, avatarBuffer, source };
   }
 
   // Try fetching avatar PNG (no token required)
@@ -192,7 +163,7 @@ async function fetchGitHubData(config) {
     console.warn(`[github] Avatar fetch skipped: ${err.message}`);
   }
 
-  // Try GraphQL first if GITHUB_TOKEN is available (gives exact commits, PRs, issues, stars, repos, full year calendar)
+  // Try GraphQL first if GITHUB_TOKEN is available (gives repos + full year calendar)
   if (token) {
     try {
       const query = `
@@ -207,16 +178,9 @@ async function fetchGitHubData(config) {
                 stargazerCount
                 forkCount
                 primaryLanguage { name color }
-                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
-                  edges { size node { name color } }
-                }
               }
             }
-            pullRequests { totalCount }
-            issues { totalCount }
             contributionsCollection {
-              totalCommitContributions
-              restrictedContributionsCount
               contributionCalendar {
                 totalContributions
                 weeks {
@@ -247,29 +211,7 @@ async function fetchGitHubData(config) {
         const user = gqlJson?.data?.user;
         if (user) {
           const repos = user.repositories?.nodes || [];
-          const stars = repos.reduce((s, r) => s + (r.stargazerCount || 0), 0);
           const cc = user.contributionsCollection;
-
-          stats = {
-            commits: (cc?.totalCommitContributions || 0) + (cc?.restrictedContributionsCount || 0),
-            prs: user.pullRequests?.totalCount || 0,
-            issues: user.issues?.totalCount || 0,
-            stars,
-            repos: user.repositories?.totalCount || repos.length,
-          };
-
-          const langTotals = {};
-          for (const repo of repos) {
-            for (const edge of repo.languages?.edges || []) {
-              const name = edge.node?.name;
-              if (name) {
-                if (edge.node.color) LANG_COLORS[name] = edge.node.color;
-                langTotals[name] = (langTotals[name] || 0) + (edge.size || 0);
-              }
-            }
-          }
-          const normalized = normalizeLanguagePercentages(langTotals);
-          if (normalized) languages = normalized;
 
           const levelMap = {
             NONE: 0,
@@ -301,8 +243,8 @@ async function fetchGitHubData(config) {
             };
           }
 
-          if (repos.length >= 4 && config.useLiveTopRepos) {
-            projects = repos.slice(0, 4).map((r) => ({
+          if (repos.length > 0 && config.useLiveTopRepos) {
+            projects = repos.map((r) => ({
               name: r.name,
               description: r.description || 'Repository on GitHub',
               language: r.primaryLanguage?.name || 'Code',
@@ -314,7 +256,7 @@ async function fetchGitHubData(config) {
           }
 
           source = 'github-graphql';
-          return { stats, languages, calendar, projects, avatarBuffer, source };
+          return { calendar, projects, avatarBuffer, source };
         }
       }
     } catch (err) {
@@ -324,29 +266,17 @@ async function fetchGitHubData(config) {
 
   // Public REST fallback (works without token if user exists & network is online)
   try {
-    const userJson = await fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`, headers);
+    await fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`, headers);
     const reposJson = await fetchJson(
       `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&type=owner&sort=updated`,
       headers
     );
     if (Array.isArray(reposJson)) {
       const nonForks = reposJson.filter((r) => !r.fork);
-      const stars = nonForks.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-      stats.repos = userJson.public_repos ?? nonForks.length;
-      stats.stars = stars;
 
-      const langCounts = {};
-      for (const r of nonForks) {
-        if (r.language) {
-          langCounts[r.language] = (langCounts[r.language] || 0) + Math.max(1, r.size || 1);
-        }
-      }
-      const normalized = normalizeLanguagePercentages(langCounts);
-      if (normalized) languages = normalized;
-
-      if (nonForks.length >= 4 && config.useLiveTopRepos) {
+      if (nonForks.length > 0 && config.useLiveTopRepos) {
         const topByStars = [...nonForks].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-        projects = topByStars.slice(0, 4).map((r) => ({
+        projects = topByStars.map((r) => ({
           name: r.name,
           description: r.description || 'Repository on GitHub',
           language: r.language || 'Code',
@@ -363,7 +293,7 @@ async function fetchGitHubData(config) {
     console.warn(`[github] REST fetch skipped (${err.message}); using profile.config.json fallback data.`);
   }
 
-  return { stats, languages, calendar, projects, avatarBuffer, source };
+  return { calendar, projects, avatarBuffer, source };
 }
 
 module.exports = {

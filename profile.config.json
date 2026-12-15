@@ -35,32 +35,14 @@
     }
   ],
   "stack": [
-    { "name": "TypeScript", "icon": "ts", "level": 5 },
-    { "name": "JavaScript", "icon": "js", "level": 5 },
-    { "name": "Node.js", "icon": "node", "level": 5 },
-    { "name": "Python", "icon": "python", "level": 5 },
-    { "name": "React", "icon": "react", "level": 4 },
-    { "name": "Next.js", "icon": "nextjs", "level": 4 },
-    { "name": "Docker", "icon": "docker", "level": 4 },
-    { "name": "PostgreSQL", "icon": "postgres", "level": 4 },
-    { "name": "Git", "icon": "git", "level": 5 },
-    { "name": "Linux", "icon": "linux", "level": 4 },
-    { "name": "GraphQL", "icon": "graphql", "level": 3 },
-    { "name": "AWS", "icon": "aws", "level": 4 }
-  ],
-  "fallbackStats": {
-    "commits": 1248,
-    "prs": 142,
-    "issues": 86,
-    "stars": 318,
-    "repos": 42
-  },
-  "fallbackLanguages": [
-    { "name": "TypeScript", "percent": 36, "color": "#3178c6" },
-    { "name": "Python", "percent": 26, "color": "#3572a5" },
-    { "name": "JavaScript", "percent": 18, "color": "#f1e05a" },
-    { "name": "Shell", "percent": 10, "color": "#89e051" },
-    { "name": "Other", "percent": 10, "color": "#8b949e" }
+    { "name": "Cybersecurity", "icon": "sec", "badge": "SEC", "level": 5 },
+    { "name": "AI / ML", "icon": "ai", "badge": "AI", "level": 5 },
+    { "name": "Agentic AI", "icon": "agt", "badge": "AGT", "level": 5 },
+    { "name": "Cloud", "icon": "cld", "badge": "CLD", "level": 4 },
+    { "name": "Python", "icon": "py", "badge": "PY", "level": 5 },
+    { "name": "Linux", "icon": "lnx", "badge": "LNX", "level": 5 },
+    { "name": "Docker", "icon": "dkr", "badge": "DKR", "level": 4 },
+    { "name": "Networking", "icon": "net", "badge": "NET", "level": 4 }
   ],
   "fallbackStreak": {
     "totalContributions": 1248,
@@ -109,8 +91,8 @@
   "links": {
     "instagram": {
       "label": "Instagram",
-      "handle": "@atharvadhakne",
-      "url": "https://instagram.com/atharvadhakne"
+      "handle": "@iamatharva_09",
+      "url": "https://www.instagram.com/iamatharva_09/"
     },
     "github": {
       "label": "GitHub",
@@ -120,7 +102,7 @@
     "linkedin": {
       "label": "LinkedIn",
       "handle": "atharvadhakne",
-      "url": "https://linkedin.com/in/atharvadhakne"
+      "url": "https://www.linkedin.com/in/atharva-dhakne-0b2466379/"
     },
     "email": {
       "label": "Email",

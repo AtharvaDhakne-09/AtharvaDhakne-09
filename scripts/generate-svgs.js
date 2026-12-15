@@ -10,10 +10,8 @@ const { fetchGitHubData, buildFallbackCalendar } = require('./lib/github-api');
 const { generateHeader } = require('./cards/header');
 const { generateAbout } = require('./cards/about');
 const { generateStack } = require('./cards/stack');
-const { generateStats } = require('./cards/stats');
-const { generateLanguages } = require('./cards/languages');
 const { generateStreak } = require('./cards/streak');
-const { generateProjects, generateSingleProject } = require('./cards/projects');
+const { paginateProjects, generateProjectsPage } = require('./cards/projects');
 const { generateLinks, generateSingleLink } = require('./cards/links');
 const { generateFooter } = require('./cards/footer');
 
@@ -28,8 +26,6 @@ async function main() {
   let ghData;
   if (offline) {
     ghData = {
-      stats: { ...config.fallbackStats },
-      languages: [...config.fallbackLanguages],
       calendar: buildFallbackCalendar(config.username, config.fallbackStreak),
       projects: [...config.projects],
       avatarBuffer: null,
@@ -44,14 +40,21 @@ async function main() {
 
   const data = {
     config,
-    stats: ghData.stats,
-    languages: ghData.languages,
     calendar: ghData.calendar,
     projects: ghData.projects,
     avatarGrid,
   };
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  // Remove SVGs of deleted cards / stale project pages so they never linger
+  // (removed: stats towers, languages matrix, per-project cards, old projects page).
+  const STALE_SVG = /^(stats|languages)-(dark|light)\.svg$|^project-\d+-(dark|light)\.svg$|^projects-\d+-(dark|light)\.svg$|^projects-(dark|light)\.svg$/;
+  for (const name of fs.readdirSync(OUT_DIR)) {
+    if (STALE_SVG.test(name)) fs.unlinkSync(path.join(OUT_DIR, name));
+  }
+
+  const projectPages = paginateProjects(data.projects);
 
   const written = [];
   const writeSvg = (filename, content) => {
@@ -66,17 +69,18 @@ async function main() {
     writeSvg(`header-${themeName}.svg`, generateHeader(theme, data));
     writeSvg(`about-${themeName}.svg`, generateAbout(theme, data));
     writeSvg(`stack-${themeName}.svg`, generateStack(theme, data));
-    writeSvg(`stats-${themeName}.svg`, generateStats(theme, data));
-    writeSvg(`languages-${themeName}.svg`, generateLanguages(theme, data));
     writeSvg(`streak-${themeName}.svg`, generateStreak(theme, data));
-    writeSvg(`projects-${themeName}.svg`, generateProjects(theme, data));
+
+    // All projects, paginated 4 per page (2x2), for both themes.
+    projectPages.forEach((pageProjects, pageIdx) => {
+      writeSvg(
+        `projects-${pageIdx + 1}-${themeName}.svg`,
+        generateProjectsPage(theme, pageProjects, pageIdx, projectPages.length)
+      );
+    });
+
     writeSvg(`links-${themeName}.svg`, generateLinks(theme, data));
     writeSvg(`footer-${themeName}.svg`, generateFooter(theme, data));
-
-    // Individual clickable cards for README <a href="..."><picture>...</picture></a>
-    (data.projects || []).slice(0, 4).forEach((proj, idx) => {
-      writeSvg(`project-${idx + 1}-${themeName}.svg`, generateSingleProject(theme, proj, idx));
-    });
 
     const links = config.links || {};
     ['instagram', 'github', 'linkedin', 'email'].forEach((key, idx) => {
@@ -84,6 +88,30 @@ async function main() {
         writeSvg(`link-${key}-${themeName}.svg`, generateSingleLink(theme, key, links[key], idx));
       }
     });
+  }
+
+  // Keep README.md's Projects section in sync with the generated pages, so
+  // every project page is embedded (and no stale page is referenced).
+  const README_PATH = path.join(ROOT_DIR, 'README.md');
+  if (fs.existsSync(README_PATH)) {
+    const readme = fs.readFileSync(README_PATH, 'utf8');
+    const blocks = projectPages
+      .map((_, pageIdx) => {
+        const n = pageIdx + 1;
+        return `<!-- Featured Projects: page ${n}/${projectPages.length} (2x2 clickable repo cards) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svgs/projects-${n}-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svgs/projects-${n}-light.svg">
+  <img src="assets/svgs/projects-${n}-light.svg" alt="Featured Projects - page ${n}" width="840">
+</picture>`;
+      })
+      .join('\n\n<br/>\n\n');
+    const replacement = `<!-- BEGIN GENERATED PROJECTS -->\n${blocks}\n<!-- END GENERATED PROJECTS -->`;
+    if (/<!-- BEGIN GENERATED PROJECTS -->[\s\S]*?<!-- END GENERATED PROJECTS -->/.test(readme)) {
+      fs.writeFileSync(README_PATH, readme.replace(/<!-- BEGIN GENERATED PROJECTS -->[\s\S]*?<!-- END GENERATED PROJECTS -->/, replacement), 'utf8');
+    } else {
+      console.warn('[generate] README.md project markers not found; skipping README update.');
+    }
   }
 
   console.log(`Generated ${written.length} SVG files in ${path.relative(ROOT_DIR, OUT_DIR)}`);
