@@ -107,8 +107,8 @@ function generateHeader(theme, data) {
     }
     @keyframes spellOn${lvl} {
       0%, 10% { fill: ${theme.greens[lvl]}; transform: scale(0.95); }
-      22% { fill: ${theme.greens[4]}; transform: scale(1.14); }
-      28%, 88% { fill: ${theme.greens[4]}; transform: scale(1); }
+      22% { fill: ${theme.accent}; transform: scale(1.14); }
+      28%, 88% { fill: ${theme.accent}; transform: scale(1); }
       96%, 100% { fill: ${theme.greens[lvl]}; transform: scale(0.95); }
     }
     .nm-off-${lvl} {
@@ -172,11 +172,11 @@ function generateHeader(theme, data) {
   </g>
 
   <!-- Profile Subtitle & Status (borderless monospace lines) -->
-  <rect x="256" y="204" width="10" height="10" rx="2" fill="${theme.greens[4]}" class="cursor-blink"/>
+  <rect x="256" y="204" width="10" height="10" rx="2" fill="${theme.accent}" class="cursor-blink"/>
   <text x="${subtitle.usernameX}" y="214" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(subtitle.handle)}</text>
   <text x="${subtitle.quoteX}" y="214" font-size="12.5" fill="${theme.muted}">${esc(truncate(config.tagline, subtitle.maxQuoteChars))}</text>
-  <text x="${subtitle.usernameX}" y="238" font-size="12" fill="${theme.muted}" class="mono">${esc(truncate(subtitle.subText, subtitle.maxSubChars))}</text>
-  ${subtitle.location ? `<rect x="${subtitle.locX}" y="228" width="7" height="7" rx="1.5" fill="${theme.accent}"/><text x="${subtitle.locX + 13}" y="236" font-size="11" fill="${theme.muted}" class="mono">${esc(subtitle.location)}</text>` : ''}
+  <text x="${subtitle.usernameX}" y="238" font-size="12.5" fill="${theme.muted}">${esc(truncate(subtitle.subText, subtitle.maxSubChars))}</text>
+  ${subtitle.location ? `<rect x="${subtitle.locX}" y="228" width="7" height="7" rx="1.5" fill="${theme.accent}"/><text x="${subtitle.locX + 13}" y="236" font-size="11.5" fill="${theme.muted}">${esc(subtitle.location)}</text>` : ''}
   `;
 
   return wrapSvg({

@@ -46,7 +46,7 @@ function generateAbout(theme, data) {
       <!-- Commit message -->
       <text x="${titleX}" y="${cy + 3}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(item.title, maxTitleChars))}</text>
       ${item.date ? `<text x="${width - 20}" y="${cy + 3}" font-size="11" text-anchor="end" fill="${theme.muted}" class="mono">${esc(item.date)}</text>` : ''}
-      <text x="100" y="${cy + 21}" font-size="11.5" fill="${theme.muted}" class="mono">${esc(truncate(item.detail, 86))}</text>
+      <text x="100" y="${cy + 21}" font-size="11.5" fill="${theme.muted}">${esc(truncate(item.detail, 86))}</text>
     </g>`;
   });
 

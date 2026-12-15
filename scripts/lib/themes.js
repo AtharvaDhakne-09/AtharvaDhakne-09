@@ -3,55 +3,57 @@
 const THEMES = {
   dark: {
     name: 'dark',
-    // Borderless raw-terminal palette: pure black bg, neon-red monochrome ramp.
-    // (`greens` kept as the name for the 0..4 contribution ramp used everywhere.)
-    bg: '#050505',
-    cardBg: '#050505',
-    surface: '#121212',
-    border: '#050505',
-    text: '#F5F5F5',
-    muted: '#737373',
-    subtle: '#3f3f3f',
-    greens: ['#171717', '#3F0A0A', '#7F1D1D', '#B91C1C', '#FF1E1E'],
-    avatarRamp: ['#050505', '#3F0A0A', '#7F1D1D', '#B91C1C', '#FF1E1E'],
-    emptyCell: '#171717',
-    accent: '#FF1E1E',
+    // Cyberpunk Neon (dark): deep obsidian bg, electric cyan primary accent,
+    // acid lime / hot magenta secondaries. `greens` is the 0..4 contribution
+    // ramp (empty -> dim cyan -> cyan -> magenta -> lime) used everywhere.
+    bg: '#0B0F19',
+    cardBg: '#111827',
+    surface: '#111827',
+    border: '#2A3654',
+    text: '#E6F1FF',
+    muted: '#8B9BB4',
+    subtle: '#3B4A63',
+    greens: ['#1E2638', '#0E7490', '#00F0FF', '#FF2E93', '#39FF14'],
+    avatarRamp: ['#1E2638', '#0E7490', '#00F0FF', '#FF2E93', '#39FF14'],
+    emptyCell: '#1E2638',
+    accent: '#00F0FF',
     accents: {
-      green: '#FF1E1E',
-      blue: '#FF1E1E',
-      purple: '#B91C1C',
-      amber: '#7F1D1D',
-      red: '#FF1E1E',
-      cyan: '#B91C1C',
+      green: '#00F0FF',
+      blue: '#00F0FF',
+      purple: '#FF2E93',
+      amber: '#39FF14',
+      red: '#FF2E93',
+      cyan: '#00F0FF',
     },
-    monoFont: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-    sansFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+    monoFont: "'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace",
+    sansFont: "'Inter', 'JetBrains Mono', 'Fira Code', 'SF Mono', system-ui, -apple-system, sans-serif",
   },
   light: {
     name: 'light',
-    // Borderless raw-terminal palette: clean white bg, crimson monochrome ramp.
-    bg: '#FFFFFF',
+    // Cyberpunk Neon (light): pale blue-white bg, sky/cyan primary accent,
+    // violet secondary, magenta tertiary. Ramp: empty -> sky -> blue -> violet -> magenta.
+    bg: '#F4F7FB',
     cardBg: '#FFFFFF',
-    surface: '#F5F5F5',
-    border: '#FFFFFF',
-    text: '#171717',
-    muted: '#737373',
-    subtle: '#d4d4d4',
-    greens: ['#EDEDED', '#FECACA', '#F87171', '#DC2626', '#991B1B'],
-    // Photo luminance ramp on white: bright pixels -> pale pink, shadows -> dark crimson.
-    avatarRamp: ['#991B1B', '#DC2626', '#F87171', '#FCA5A5', '#FECACA'],
-    emptyCell: '#EDEDED',
-    accent: '#DC2626',
+    surface: '#FFFFFF',
+    border: '#D8E2F0',
+    text: '#0F172A',
+    muted: '#64748B',
+    subtle: '#CBD5E1',
+    greens: ['#E6EEF7', '#7DD3FC', '#0284C7', '#7C3AED', '#DB2777'],
+    // Photo luminance ramp on white: bright pixels -> pale sky, shadows -> magenta.
+    avatarRamp: ['#DB2777', '#7C3AED', '#0284C7', '#38BDF8', '#BAE6FD'],
+    emptyCell: '#E6EEF7',
+    accent: '#0284C7',
     accents: {
-      green: '#DC2626',
-      blue: '#DC2626',
-      purple: '#991B1B',
-      amber: '#B91C1C',
-      red: '#DC2626',
-      cyan: '#991B1B',
+      green: '#0284C7',
+      blue: '#0284C7',
+      purple: '#7C3AED',
+      amber: '#DB2777',
+      red: '#DB2777',
+      cyan: '#0284C7',
     },
-    monoFont: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-    sansFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+    monoFont: "'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace",
+    sansFont: "'Inter', 'JetBrains Mono', 'Fira Code', 'SF Mono', system-ui, -apple-system, sans-serif",
   },
 };
 
@@ -113,12 +115,12 @@ function wrapSvg({ width, height, title, css, body, theme }) {
 }
 
 function cardHeader(theme, title, rightLabel, width) {
-  // Minimal borderless section header: tiny accent square + mono command text.
+  // Borderless section header: 10px primary-accent square + large bold sans title.
   return `
   <g class="card-header">
-    <rect x="20" y="19" width="9" height="9" rx="1.5" fill="${theme.greens[4]}"/>
-    <text x="38" y="28" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="${theme.text}" class="mono">${esc(title)}</text>
-    ${rightLabel ? `<text x="${width - 20}" y="28" font-size="11" text-anchor="end" fill="${theme.muted}" class="mono">${esc(rightLabel)}</text>` : ''}
+    <rect x="20" y="20" width="10" height="10" rx="2" fill="${theme.accent}"/>
+    <text x="40" y="34" font-size="19" font-weight="700" fill="${theme.text}">${esc(title)}</text>
+    ${rightLabel ? `<text x="${width - 20}" y="32" font-size="12" text-anchor="end" fill="${theme.muted}">${esc(rightLabel)}</text>` : ''}
   </g>`;
 }
 

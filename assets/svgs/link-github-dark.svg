@@ -3,8 +3,8 @@
   <title>Link: GitHub</title>
   <style>
     * { box-sizing: border-box; }
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    text { font-family: 'Inter', 'JetBrains Mono', 'Fira Code', 'SF Mono', system-ui, -apple-system, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace; }
     
   .link-btn {
     transform-box: fill-box;
@@ -32,15 +32,15 @@
   .bd-3 { animation-delay: 1.2s; }
 
   </style>
-  <rect x="0" y="0" width="202" height="70" fill="#050505"/>
+  <rect x="0" y="0" width="202" height="70" fill="#0B0F19"/>
   
   <a href="https://github.com/AtharvaDhakne-09" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-1">
       
-      <path d="M 28 27 C 23.5 27 20 30.5 20 35 C 20 38.6 22.3 41.6 25.5 42.7 C 25.9 42.8 26.1 42.5 26.1 42.2 L 26.1 40.5 C 23.8 41 23.3 39.4 23.3 39.4 C 22.9 38.5 22.4 38.2 22.4 38.2 C 21.7 37.7 22.5 37.7 22.5 37.7 C 23.3 37.8 23.7 38.6 23.7 38.6 C 24.4 39.8 25.6 39.5 26.1 39.3 C 26.2 38.7 26.4 38.3 26.7 38.1 C 24.9 37.9 23 37.2 23 34.1 C 23 33.2 23.3 32.5 23.8 31.9 C 23.7 31.7 23.4 30.9 23.9 29.8 C 23.9 29.8 24.6 29.6 26.1 30.6 C 26.7 30.4 27.4 30.3 28 30.3 C 28.6 30.3 29.3 30.4 29.9 30.6 C 31.4 29.6 32.1 29.8 32.1 29.8 C 32.6 30.9 32.3 31.7 32.2 31.9 C 32.7 32.5 33 33.2 33 34.1 C 33 37.2 31.1 37.9 29.3 38.1 C 29.6 38.4 29.9 39 29.9 39.8 L 29.9 42.2 C 29.9 42.5 30.1 42.8 30.5 42.7 C 33.7 41.6 36 38.6 36 35 C 36 30.5 32.5 27 28 27 Z" fill="#FF1E1E"/>
-      <text x="61" y="32" font-size="13" font-weight="700" fill="#F5F5F5">GitHub</text>
-      <text x="61" y="48" font-size="10.5" fill="#737373" class="mono">@AtharvaDhakne-09</text>
-      <rect x="181" y="19" width="7" height="7" rx="1.5" fill="#FF1E1E" class="btn-dot bd-1"/>
+      <path d="M 28 27 C 23.5 27 20 30.5 20 35 C 20 38.6 22.3 41.6 25.5 42.7 C 25.9 42.8 26.1 42.5 26.1 42.2 L 26.1 40.5 C 23.8 41 23.3 39.4 23.3 39.4 C 22.9 38.5 22.4 38.2 22.4 38.2 C 21.7 37.7 22.5 37.7 22.5 37.7 C 23.3 37.8 23.7 38.6 23.7 38.6 C 24.4 39.8 25.6 39.5 26.1 39.3 C 26.2 38.7 26.4 38.3 26.7 38.1 C 24.9 37.9 23 37.2 23 34.1 C 23 33.2 23.3 32.5 23.8 31.9 C 23.7 31.7 23.4 30.9 23.9 29.8 C 23.9 29.8 24.6 29.6 26.1 30.6 C 26.7 30.4 27.4 30.3 28 30.3 C 28.6 30.3 29.3 30.4 29.9 30.6 C 31.4 29.6 32.1 29.8 32.1 29.8 C 32.6 30.9 32.3 31.7 32.2 31.9 C 32.7 32.5 33 33.2 33 34.1 C 33 37.2 31.1 37.9 29.3 38.1 C 29.6 38.4 29.9 39 29.9 39.8 L 29.9 42.2 C 29.9 42.5 30.1 42.8 30.5 42.7 C 33.7 41.6 36 38.6 36 35 C 36 30.5 32.5 27 28 27 Z" fill="#00F0FF"/>
+      <text x="61" y="32" font-size="13" font-weight="700" fill="#E6F1FF">GitHub</text>
+      <text x="61" y="48" font-size="10.5" fill="#8B9BB4" class="mono">@AtharvaDhakne-09</text>
+      <rect x="181" y="19" width="7" height="7" rx="1.5" fill="#39FF14" class="btn-dot bd-1"/>
     </g>
   </a>
 </svg>

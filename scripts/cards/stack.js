@@ -2,25 +2,25 @@
 
 const { esc, truncate, wrapSvg, cardHeader } = require('../lib/themes');
 
-// Monochrome-red badges for domain skills (zero external URLs), matching the
-// global red contribution-square palette instead of per-vendor colors.
+// Cyberpunk-neon badges for domain skills (zero external URLs): cyan /
+// magenta / lime / violet accents from the global neon palette.
 const TOOL_ICONS = {
-  sec: { bg: '#DC2626', fg: '#ffffff', glyph: 'SEC' },
-  cybersecurity: { bg: '#DC2626', fg: '#ffffff', glyph: 'SEC' },
-  ai: { bg: '#991B1B', fg: '#ffffff', glyph: 'AI' },
-  'ai / ml': { bg: '#991B1B', fg: '#ffffff', glyph: 'AI' },
-  agt: { bg: '#B91C1C', fg: '#ffffff', glyph: 'AGT' },
-  'agentic ai': { bg: '#B91C1C', fg: '#ffffff', glyph: 'AGT' },
-  cld: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'CLD' },
-  cloud: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'CLD' },
-  py: { bg: '#DC2626', fg: '#ffffff', glyph: 'PY' },
-  python: { bg: '#DC2626', fg: '#ffffff', glyph: 'PY' },
-  lnx: { bg: '#991B1B', fg: '#ffffff', glyph: 'LNX' },
-  linux: { bg: '#991B1B', fg: '#ffffff', glyph: 'LNX' },
-  dkr: { bg: '#B91C1C', fg: '#ffffff', glyph: 'DKR' },
-  docker: { bg: '#B91C1C', fg: '#ffffff', glyph: 'DKR' },
-  net: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'NET' },
-  networking: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'NET' },
+  sec: { bg: '#00F0FF', fg: '#06202A', glyph: 'SEC' },
+  cybersecurity: { bg: '#00F0FF', fg: '#06202A', glyph: 'SEC' },
+  ai: { bg: '#FF2E93', fg: '#ffffff', glyph: 'AI' },
+  'ai / ml': { bg: '#FF2E93', fg: '#ffffff', glyph: 'AI' },
+  agt: { bg: '#39FF14', fg: '#0B1F05', glyph: 'AGT' },
+  'agentic ai': { bg: '#39FF14', fg: '#0B1F05', glyph: 'AGT' },
+  cld: { bg: '#0284C7', fg: '#ffffff', glyph: 'CLD' },
+  cloud: { bg: '#0284C7', fg: '#ffffff', glyph: 'CLD' },
+  py: { bg: '#00F0FF', fg: '#06202A', glyph: 'PY' },
+  python: { bg: '#00F0FF', fg: '#06202A', glyph: 'PY' },
+  lnx: { bg: '#39FF14', fg: '#0B1F05', glyph: 'LNX' },
+  linux: { bg: '#39FF14', fg: '#0B1F05', glyph: 'LNX' },
+  dkr: { bg: '#0284C7', fg: '#ffffff', glyph: 'DKR' },
+  docker: { bg: '#0284C7', fg: '#ffffff', glyph: 'DKR' },
+  net: { bg: '#FF2E93', fg: '#ffffff', glyph: 'NET' },
+  networking: { bg: '#FF2E93', fg: '#ffffff', glyph: 'NET' },
 };
 
 function generateStack(theme, data) {

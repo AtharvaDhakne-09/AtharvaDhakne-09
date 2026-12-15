@@ -14,20 +14,21 @@ function renderProjectCardContent(theme, project, x, y, w, h, idx) {
   return `
   <a href="${esc(project.url || 'https://github.com')}" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-${idx}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
       <rect x="${x + 16}" y="${y + 16}" width="12" height="14" rx="2" fill="none" stroke="${theme.muted}" stroke-width="1.6"/>
       <line x1="${x + 20}" y1="${y + 20}" x2="${x + 24}" y2="${y + 20}" stroke="${theme.accent}" stroke-width="1.6"/>
-      <text x="${x + 36}" y="${y + 27}" font-size="14" font-weight="700" fill="${theme.accent}" class="mono">${esc(truncate(project.name, 26))}</text>
+      <text x="${x + 36}" y="${y + 27}" font-size="15" font-weight="700" fill="${theme.accent}">${esc(truncate(project.name, 26))}</text>
       ${squares}
 
       <text x="${x + 16}" y="${y + 54}" font-size="12" fill="${theme.muted}">${esc(desc)}</text>
 
       <!-- Bottom metadata -->
       <rect x="${x + 16}" y="${y + h - 28}" width="10" height="10" rx="2.5" fill="${langColor}"/>
-      <text x="${x + 32}" y="${y + h - 19}" font-size="11.5" fill="${theme.text}" class="mono">${esc(truncate(project.language || 'Code', 14))}</text>
+      <text x="${x + 32}" y="${y + h - 19}" font-size="11.5" fill="${theme.text}">${esc(truncate(project.language || 'Code', 14))}</text>
 
-      <text x="${x + w - 92}" y="${y + h - 19}" font-size="11.5" fill="${theme.muted}" class="mono">★ ${esc(formatNumber(project.stars ?? 0))}</text>
-      <text x="${x + w - 36}" y="${y + h - 19}" font-size="11.5" fill="${theme.muted}" class="mono">⑂ ${esc(formatNumber(project.forks ?? 0))}</text>
+      <text x="${x + w - 92}" y="${y + h - 19}" font-size="11.5" fill="${theme.muted}">★ ${esc(formatNumber(project.stars ?? 0))}</text>
+      <text x="${x + w - 36}" y="${y + h - 19}" font-size="11.5" fill="${theme.muted}">⑂ ${esc(formatNumber(project.forks ?? 0))}</text>
     </g>
   </a>`;
 }
@@ -76,7 +77,7 @@ function generateProjectsPage(theme, pageProjects, pageIndex, totalPages) {
   const cardW = 392;
   const cardH = 104;
   const gapX = 16;
-  const gapY = 14;
+  const gapY = 16;
   const startX = 20;
   const startY = 54;
   const rows = Math.max(1, Math.ceil(pageProjects.length / 2));
