@@ -12,24 +12,24 @@
       "date": "2026-12-15",
       "branch": "HEAD -> main",
       "color": "green",
-      "title": "AI & Systems Engineer | Security-Minded Builder",
-      "detail": "Building intelligent agents, secure networks, and cloud-native tools"
+      "title": "CS Student | AI & Security Enthusiast",
+      "detail": "Exploring agentic AI, cloud tools & real-world builds"
     },
     {
       "hash": "7d3e81b",
       "date": "2026-12-08",
       "branch": "feat/stack",
       "color": "blue",
-      "title": "Focused on Agentic AI, Cloud & Cybersecurity",
-      "detail": "Designing autonomous workflows and resilient infrastructure"
+      "title": "Focused on Agentic AI, Cybersecurity & Cloud",
+      "detail": "Designing autonomous workflows and secure tools"
     },
     {
       "hash": "4c92b05",
       "date": "2026-11-30",
       "branch": "feat/explore",
       "color": "purple",
-      "title": "Exploring AI/ML, Network Telemetry & Observability",
-      "detail": "Turning complex data into secure, automated pipelines"
+      "title": "Exploring Agentic Workflows, Cloud & Data Systems",
+      "detail": "Building small experiments that solve real problems"
     },
     {
       "hash": "1e08a7f",
@@ -37,7 +37,7 @@
       "branch": "origin/main",
       "color": "amber",
       "title": "Always shipping, learning & collaborating",
-      "detail": "Open to AI agents, cloud security & open-source collabs"
+      "detail": "Open to AI, security & open-source collabs"
     }
   ],
   "stack": [

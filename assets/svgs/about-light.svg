@@ -88,9 +88,9 @@
       <text x="100" y="79" font-size="11.5" font-weight="700" fill="#DC2626" class="mono">a1f4c92</text>
       <text x="156" y="79" font-size="11" fill="#DC2626" class="mono">(HEAD -&gt; main)</text>
       <!-- Commit message -->
-      <text x="262" y="79" font-size="13" font-weight="600" fill="#171717">AI &amp; Systems Engineer | Security-Minded Builder</text>
+      <text x="262" y="79" font-size="13" font-weight="600" fill="#171717">CS Student | AI &amp; Security Enthusiast</text>
       <text x="820" y="79" font-size="11" text-anchor="end" fill="#737373" class="mono">2026-12-15</text>
-      <text x="100" y="97" font-size="11.5" fill="#737373" class="mono">Building intelligent agents, secure networks, and cloud-native tools</text>
+      <text x="100" y="97" font-size="11.5" fill="#737373" class="mono">Exploring agentic AI, cloud tools &amp; real-world builds</text>
     </g>
 
     <path d="M 48 106 C 48 120, 76 114, 76 128 L 76 142 C 76 154, 48 148, 48 162" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="140" class="branch-seg bs-1"/>
@@ -101,9 +101,9 @@
       <text x="100" y="131" font-size="11.5" font-weight="700" fill="#DC2626" class="mono">7d3e81b</text>
       <text x="156" y="131" font-size="11" fill="#DC2626" class="mono">(feat/stack)</text>
       <!-- Commit message -->
-      <text x="249" y="131" font-size="13" font-weight="600" fill="#171717">Focused on Agentic AI, Cloud &amp; Cybersecurity</text>
+      <text x="249" y="131" font-size="13" font-weight="600" fill="#171717">Focused on Agentic AI, Cybersecurity &amp; Cloud</text>
       <text x="820" y="131" font-size="11" text-anchor="end" fill="#737373" class="mono">2026-12-08</text>
-      <text x="100" y="149" font-size="11.5" fill="#737373" class="mono">Designing autonomous workflows and resilient infrastructure</text>
+      <text x="100" y="149" font-size="11.5" fill="#737373" class="mono">Designing autonomous workflows and secure tools</text>
     </g>
 
     
@@ -114,9 +114,9 @@
       <text x="100" y="183" font-size="11.5" font-weight="700" fill="#991B1B" class="mono">4c92b05</text>
       <text x="156" y="183" font-size="11" fill="#991B1B" class="mono">(feat/explore)</text>
       <!-- Commit message -->
-      <text x="262" y="183" font-size="13" font-weight="600" fill="#171717">Exploring AI/ML, Network Telemetry &amp; Observability</text>
+      <text x="262" y="183" font-size="13" font-weight="600" fill="#171717">Exploring Agentic Workflows, Cloud &amp; Data Systems</text>
       <text x="820" y="183" font-size="11" text-anchor="end" fill="#737373" class="mono">2026-11-30</text>
-      <text x="100" y="201" font-size="11.5" fill="#737373" class="mono">Turning complex data into secure, automated pipelines</text>
+      <text x="100" y="201" font-size="11.5" fill="#737373" class="mono">Building small experiments that solve real problems</text>
     </g>
 
     
@@ -129,7 +129,7 @@
       <!-- Commit message -->
       <text x="256" y="235" font-size="13" font-weight="600" fill="#171717">Always shipping, learning &amp; collaborating</text>
       <text x="820" y="235" font-size="11" text-anchor="end" fill="#737373" class="mono">2026-11-21</text>
-      <text x="100" y="253" font-size="11.5" fill="#737373" class="mono">Open to AI agents, cloud security &amp; open-source collabs</text>
+      <text x="100" y="253" font-size="11.5" fill="#737373" class="mono">Open to AI, security &amp; open-source collabs</text>
     </g>
   
 </svg>
