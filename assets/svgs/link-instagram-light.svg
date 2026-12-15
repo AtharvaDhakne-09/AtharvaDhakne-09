@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="70" viewBox="0 0 202 70" role="img" aria-label="Link: Instagram">
+  <title>Link: Instagram</title>
+  <style>
+    * { box-sizing: border-box; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    
+  .link-btn {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: btnRise 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes btnRise {
+    0%, 2% { opacity: 0; transform: translateY(8px) scale(0.95); }
+    12%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+    96%, 100% { opacity: 0; transform: translateY(6px) scale(0.95); }
+  }
+  .lb-0 { animation-delay: 0.05s; }
+  .lb-1 { animation-delay: 0.2s; }
+  .lb-2 { animation-delay: 0.35s; }
+  .lb-3 { animation-delay: 0.5s; }
+
+  .btn-dot { animation: dotPulse 2.4s ease-in-out infinite; }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  .bd-0 { animation-delay: 0s; }
+  .bd-1 { animation-delay: 0.4s; }
+  .bd-2 { animation-delay: 0.8s; }
+  .bd-3 { animation-delay: 1.2s; }
+
+  </style>
+  <rect x="0.5" y="0.5" width="201" height="69" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  
+  <a href="https://instagram.com/atharvadhakne" target="_blank" rel="noopener noreferrer">
+    <g class="link-btn lb-0">
+      <rect x="5" y="5" width="192" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="5" y="5" width="4" height="60" rx="2" fill="#e1306c"/>
+      <rect x="19" y="19" width="32" height="32" rx="7" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+      
+      <rect x="26" y="26" width="18" height="18" rx="5" fill="none" stroke="#e1306c" stroke-width="1.8"/>
+      <circle cx="35" cy="35" r="4" fill="none" stroke="#e1306c" stroke-width="1.8"/>
+      <circle cx="40" cy="30" r="1.2" fill="#e1306c"/>
+      <text x="61" y="32" font-size="13" font-weight="700" fill="#1f2328">Instagram</text>
+      <text x="61" y="48" font-size="10.5" fill="#656d76" class="mono">@atharvadhakne</text>
+      <rect x="181" y="19" width="7" height="7" rx="1.5" fill="#216e39" class="btn-dot bd-0"/>
+    </g>
+  </a>
+</svg>

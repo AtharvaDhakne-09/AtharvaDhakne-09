@@ -1,0 +1,37 @@
+name: Update Profile SVGs
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Run daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate animated profile SVGs
+        run: node scripts/generate-svgs.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/svgs/*.svg
+          if git diff --staged --quiet; then
+            echo "No SVG changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update animated profile SVGs"
+          git push

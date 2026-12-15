@@ -1,0 +1,131 @@
+{
+  "username": "AtharvaDhakne-09",
+  "displayName": "ATHARVA DHAKNE",
+  "handle": "@AtharvaDhakne-09",
+  "tagline": "Best thing about time is that, IT CHANGES",
+  "avatarPath": "assets/avatar.png",
+  "about": [
+    {
+      "hash": "a1f4c92",
+      "branch": "HEAD -> main",
+      "color": "green",
+      "title": "Software Engineer & Open Source Builder",
+      "detail": "Crafting full-stack web apps, APIs, and automation tools"
+    },
+    {
+      "hash": "7d3e81b",
+      "branch": "feat/stack",
+      "color": "blue",
+      "title": "Focused on TypeScript, Python, Node.js & Cloud",
+      "detail": "Designing resilient backends and crisp developer experiences"
+    },
+    {
+      "hash": "4c92b05",
+      "branch": "feat/explore",
+      "color": "purple",
+      "title": "Exploring AI Agents, Distributed Systems & DevOps",
+      "detail": "Turning complex workflows into reliable, automated pipelines"
+    },
+    {
+      "hash": "1e08a7f",
+      "branch": "origin/main",
+      "color": "amber",
+      "title": "Always shipping, learning & collaborating",
+      "detail": "Open to interesting engineering problems & open-source collabs"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "ts", "level": 5 },
+    { "name": "JavaScript", "icon": "js", "level": 5 },
+    { "name": "Node.js", "icon": "node", "level": 5 },
+    { "name": "Python", "icon": "python", "level": 5 },
+    { "name": "React", "icon": "react", "level": 4 },
+    { "name": "Next.js", "icon": "nextjs", "level": 4 },
+    { "name": "Docker", "icon": "docker", "level": 4 },
+    { "name": "PostgreSQL", "icon": "postgres", "level": 4 },
+    { "name": "Git", "icon": "git", "level": 5 },
+    { "name": "Linux", "icon": "linux", "level": 4 },
+    { "name": "GraphQL", "icon": "graphql", "level": 3 },
+    { "name": "AWS", "icon": "aws", "level": 4 }
+  ],
+  "fallbackStats": {
+    "commits": 1248,
+    "prs": 142,
+    "issues": 86,
+    "stars": 318,
+    "repos": 42
+  },
+  "fallbackLanguages": [
+    { "name": "TypeScript", "percent": 36, "color": "#3178c6" },
+    { "name": "Python", "percent": 26, "color": "#3572a5" },
+    { "name": "JavaScript", "percent": 18, "color": "#f1e05a" },
+    { "name": "Shell", "percent": 10, "color": "#89e051" },
+    { "name": "Other", "percent": 10, "color": "#8b949e" }
+  ],
+  "fallbackStreak": {
+    "totalContributions": 1248,
+    "longestStreak": 47,
+    "longestStreakRange": "Aug 12 - Sep 27",
+    "currentStreak": 14
+  },
+  "projects": [
+    {
+      "name": "Plastic-Segregation",
+      "description": "AI-powered plastic waste segregation & recycling system with CV, ML, Flask & MongoDB.",
+      "language": "Python",
+      "languageColor": "#3572a5",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/AtharvaDhakne-09/Plastic-Segregation"
+    },
+    {
+      "name": "Network-Packet-Montoring",
+      "description": "Real-time network packet monitoring and traffic inspection built in TypeScript.",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/AtharvaDhakne-09/Network-Packet-Montoring"
+    },
+    {
+      "name": "OpenObserve",
+      "description": "Observability, logging, and system telemetry exploration project in Python.",
+      "language": "Python",
+      "languageColor": "#3572a5",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/AtharvaDhakne-09/OpenObserve"
+    },
+    {
+      "name": "Chronic-Disease-Prediction",
+      "description": "Machine learning pipeline for chronic disease risk prediction and analysis.",
+      "language": "Python",
+      "languageColor": "#3572a5",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/AtharvaDhakne-09/Chronic-Disease-Prediction"
+    }
+  ],
+  "links": {
+    "instagram": {
+      "label": "Instagram",
+      "handle": "@atharvadhakne",
+      "url": "https://instagram.com/atharvadhakne"
+    },
+    "github": {
+      "label": "GitHub",
+      "handle": "@AtharvaDhakne-09",
+      "url": "https://github.com/AtharvaDhakne-09"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "handle": "atharvadhakne",
+      "url": "https://linkedin.com/in/atharvadhakne"
+    },
+    "email": {
+      "label": "Email",
+      "handle": "atharvadhakne09@gmail.com",
+      "url": "mailto:atharvadhakne09@gmail.com"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile SVG Preview (Dark &amp; Light)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #090c10;
+      color: #e6edf3;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #e6edf3;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.active {
+      border-color: #39d353;
+      color: #39d353;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(840px, 1fr));
+      gap: 24px;
+      max-width: 1740px;
+      margin: 0 auto;
+    }
+    .column {
+      padding: 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .column.dark { background: #0d1117; border: 1px solid #30363d; }
+    .column.light { background: #ffffff; border: 1px solid #d0d7de; color: #1f2328; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    h2 { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+    img { display: block; max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="column dark">
+      <h2>Dark Mode</h2>
+      <img src="../assets/svgs/header-dark.svg" width="840" alt="header dark" />
+      <img src="../assets/svgs/about-dark.svg" width="840" alt="about dark" />
+      <img src="../assets/svgs/stack-dark.svg" width="840" alt="stack dark" />
+      <img src="../assets/svgs/stats-dark.svg" width="840" alt="stats dark" />
+      <img src="../assets/svgs/languages-dark.svg" width="840" alt="languages dark" />
+      <img src="../assets/svgs/streak-dark.svg" width="840" alt="streak dark" />
+      <img src="../assets/svgs/projects-dark.svg" width="840" alt="projects dark" />
+      <img src="../assets/svgs/links-dark.svg" width="840" alt="links dark" />
+      <img src="../assets/svgs/footer-dark.svg" width="840" alt="footer dark" />
+    </div>
+    <div class="column light">
+      <h2>Light Mode</h2>
+      <img src="../assets/svgs/header-light.svg" width="840" alt="header light" />
+      <img src="../assets/svgs/about-light.svg" width="840" alt="about light" />
+      <img src="../assets/svgs/stack-light.svg" width="840" alt="stack light" />
+      <img src="../assets/svgs/stats-light.svg" width="840" alt="stats light" />
+      <img src="../assets/svgs/languages-light.svg" width="840" alt="languages light" />
+      <img src="../assets/svgs/streak-light.svg" width="840" alt="streak light" />
+      <img src="../assets/svgs/projects-light.svg" width="840" alt="projects light" />
+      <img src="../assets/svgs/links-light.svg" width="840" alt="links light" />
+      <img src="../assets/svgs/footer-light.svg" width="840" alt="footer light" />
+    </div>
+  </div>
+</body>
+</html>

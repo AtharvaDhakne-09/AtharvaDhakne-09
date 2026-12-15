@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="292" viewBox="0 0 840 292" role="img" aria-label="About - Git Log">
+  <title>About - Git Log</title>
+  <style>
+    * { box-sizing: border-box; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    
+    .main-rail {
+      stroke-dasharray: 172;
+      animation: railGrow 13s ease-in-out infinite;
+    }
+    @keyframes railGrow {
+      0%, 4% { stroke-dashoffset: 172; }
+      55%, 90% { stroke-dashoffset: 0; }
+      98%, 100% { stroke-dashoffset: 172; }
+    }
+    
+    .cr-0 { animation: commitIn0 13s ease-out infinite; }
+    @keyframes commitIn0 {
+      0%, 8% { opacity: 0; transform: translateY(-6px); }
+      18%, 90% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .bs-0 { animation: branchDraw0 13s ease-out infinite; }
+    @keyframes branchDraw0 {
+      0%, 8% { stroke-dashoffset: 140; opacity: 0; }
+      18%, 90% { stroke-dashoffset: 0; opacity: 0.9; }
+      97%, 100% { stroke-dashoffset: 140; opacity: 0; }
+    }
+
+    .cr-1 { animation: commitIn1 13s ease-out infinite; }
+    @keyframes commitIn1 {
+      0%, 20% { opacity: 0; transform: translateY(-6px); }
+      30%, 90% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .bs-1 { animation: branchDraw1 13s ease-out infinite; }
+    @keyframes branchDraw1 {
+      0%, 20% { stroke-dashoffset: 140; opacity: 0; }
+      30%, 90% { stroke-dashoffset: 0; opacity: 0.9; }
+      97%, 100% { stroke-dashoffset: 140; opacity: 0; }
+    }
+
+    .cr-2 { animation: commitIn2 13s ease-out infinite; }
+    @keyframes commitIn2 {
+      0%, 32% { opacity: 0; transform: translateY(-6px); }
+      42%, 90% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .bs-2 { animation: branchDraw2 13s ease-out infinite; }
+    @keyframes branchDraw2 {
+      0%, 32% { stroke-dashoffset: 140; opacity: 0; }
+      42%, 90% { stroke-dashoffset: 0; opacity: 0.9; }
+      97%, 100% { stroke-dashoffset: 140; opacity: 0; }
+    }
+
+    .cr-3 { animation: commitIn3 13s ease-out infinite; }
+    @keyframes commitIn3 {
+      0%, 44% { opacity: 0; transform: translateY(-6px); }
+      54%, 90% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .bs-3 { animation: branchDraw3 13s ease-out infinite; }
+    @keyframes branchDraw3 {
+      0%, 44% { stroke-dashoffset: 140; opacity: 0; }
+      54%, 90% { stroke-dashoffset: 0; opacity: 0.9; }
+      97%, 100% { stroke-dashoffset: 140; opacity: 0; }
+    }
+  
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="291" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  
+  
+  <g class="card-header">
+    <rect x="20" y="18" width="10" height="10" rx="2" fill="#216e39"/>
+    <rect x="33" y="18" width="10" height="10" rx="2" fill="#40c463"/>
+    <text x="52" y="27" font-size="13" font-weight="700" letter-spacing="0.4" fill="#1f2328" class="mono">git log --graph --oneline --all</text>
+    <text x="818" y="27" font-size="11.5" text-anchor="end" fill="#656d76" class="mono">ABOUT</text>
+    <line x1="20" y1="38" x2="820" y2="38" stroke="#d0d7de" stroke-width="1"/>
+  </g>
+  <!-- Main trunk line -->
+  <line x1="48" y1="70" x2="48" y2="242" stroke="#30a14e" stroke-width="2.5" stroke-linecap="round" class="main-rail"/>
+  
+    
+    <g class="commit-row cr-0">
+      <!-- Commit square marker -->
+      <rect x="42" y="70" width="12" height="12" rx="3" fill="#1a7f37" stroke="#ffffff" stroke-width="2"/>
+      <!-- Hash badge -->
+      <rect x="100" y="65" width="64" height="20" rx="4" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+      <text x="132" y="79" font-size="11" text-anchor="middle" fill="#1a7f37" class="mono">a1f4c92</text>
+      <!-- Branch tag -->
+      <rect x="172" y="65" width="110" height="20" rx="4" fill="#f6f8fa" stroke="#1a7f37" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="227" y="79" font-size="10.5" text-anchor="middle" fill="#1f2328" class="mono">HEAD -&gt; main</text>
+      <!-- Commit message -->
+      <text x="296" y="79" font-size="13" font-weight="600" fill="#1f2328">Software Engineer &amp; Open Source Builder</text>
+      <text x="100" y="97" font-size="11.5" fill="#656d76" class="mono">Crafting full-stack web apps, APIs, and automation tools</text>
+    </g>
+
+    <path d="M 48 106 C 48 120, 76 114, 76 128 L 76 142 C 76 154, 48 148, 48 162" fill="none" stroke="#0969da" stroke-width="2" stroke-dasharray="140" class="branch-seg bs-1"/>
+    <g class="commit-row cr-1">
+      <!-- Commit square marker -->
+      <rect x="70" y="122" width="12" height="12" rx="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+      <!-- Hash badge -->
+      <rect x="100" y="117" width="64" height="20" rx="4" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+      <text x="132" y="131" font-size="11" text-anchor="middle" fill="#0969da" class="mono">7d3e81b</text>
+      <!-- Branch tag -->
+      <rect x="172" y="117" width="110" height="20" rx="4" fill="#f6f8fa" stroke="#0969da" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="227" y="131" font-size="10.5" text-anchor="middle" fill="#1f2328" class="mono">feat/stack</text>
+      <!-- Commit message -->
+      <text x="296" y="131" font-size="13" font-weight="600" fill="#1f2328">Focused on TypeScript, Python, Node.js &amp; Cloud</text>
+      <text x="100" y="149" font-size="11.5" fill="#656d76" class="mono">Designing resilient backends and crisp developer experiences</text>
+    </g>
+
+    
+    <g class="commit-row cr-2">
+      <!-- Commit square marker -->
+      <rect x="42" y="174" width="12" height="12" rx="3" fill="#8250df" stroke="#ffffff" stroke-width="2"/>
+      <!-- Hash badge -->
+      <rect x="100" y="169" width="64" height="20" rx="4" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+      <text x="132" y="183" font-size="11" text-anchor="middle" fill="#8250df" class="mono">4c92b05</text>
+      <!-- Branch tag -->
+      <rect x="172" y="169" width="110" height="20" rx="4" fill="#f6f8fa" stroke="#8250df" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="227" y="183" font-size="10.5" text-anchor="middle" fill="#1f2328" class="mono">feat/explore</text>
+      <!-- Commit message -->
+      <text x="296" y="183" font-size="13" font-weight="600" fill="#1f2328">Exploring AI Agents, Distributed Systems &amp; DevOps</text>
+      <text x="100" y="201" font-size="11.5" fill="#656d76" class="mono">Turning complex workflows into reliable, automated pipelines</text>
+    </g>
+
+    
+    <g class="commit-row cr-3">
+      <!-- Commit square marker -->
+      <rect x="42" y="226" width="12" height="12" rx="3" fill="#9a6700" stroke="#ffffff" stroke-width="2"/>
+      <!-- Hash badge -->
+      <rect x="100" y="221" width="64" height="20" rx="4" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+      <text x="132" y="235" font-size="11" text-anchor="middle" fill="#9a6700" class="mono">1e08a7f</text>
+      <!-- Branch tag -->
+      <rect x="172" y="221" width="110" height="20" rx="4" fill="#f6f8fa" stroke="#9a6700" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="227" y="235" font-size="10.5" text-anchor="middle" fill="#1f2328" class="mono">origin/main</text>
+      <!-- Commit message -->
+      <text x="296" y="235" font-size="13" font-weight="600" fill="#1f2328">Always shipping, learning &amp; collaborating</text>
+      <text x="100" y="253" font-size="11.5" fill="#656d76" class="mono">Open to interesting engineering problems &amp; open-source collabs</text>
+    </g>
+  
+</svg>

@@ -1,0 +1,102 @@
+'use strict';
+
+const { esc, truncate, wrapSvg, cardHeader } = require('../lib/themes');
+
+// Crisp self-contained vector badges/monograms for tools (zero external URLs)
+const TOOL_ICONS = {
+  ts: { bg: '#3178c6', fg: '#ffffff', glyph: 'TS' },
+  js: { bg: '#f7df1e', fg: '#1f2328', glyph: 'JS' },
+  node: { bg: '#339933', fg: '#ffffff', glyph: 'NJS' },
+  python: { bg: '#3776ab', fg: '#ffd43b', glyph: 'PY' },
+  react: { bg: '#20232a', fg: '#61dafb', glyph: '⚛' },
+  nextjs: { bg: '#111111', fg: '#ffffff', glyph: 'N▲' },
+  docker: { bg: '#2496ed', fg: '#ffffff', glyph: 'DK' },
+  postgres: { bg: '#336791', fg: '#ffffff', glyph: 'PG' },
+  git: { bg: '#f05032', fg: '#ffffff', glyph: 'GIT' },
+  linux: { bg: '#333333', fg: '#fcc624', glyph: 'LNX' },
+  graphql: { bg: '#e10098', fg: '#ffffff', glyph: 'GQL' },
+  aws: { bg: '#232f3e', fg: '#ff9900', glyph: 'AWS' },
+  go: { bg: '#00add8', fg: '#ffffff', glyph: 'GO' },
+  rust: { bg: '#dea584', fg: '#1f2328', glyph: 'RS' },
+};
+
+function generateStack(theme, data) {
+  const stack = (data.config.stack || []).slice(0, 12);
+  const cols = 4;
+  const rows = Math.ceil(stack.length / cols);
+  const width = 840;
+  const cardW = 190;
+  const cardH = 62;
+  const gapX = 12;
+  const gapY = 12;
+  const startX = 22;
+  const startY = 54;
+  const height = startY + rows * cardH + Math.max(0, rows - 1) * gapY + 24;
+
+  const blocks = stack.map((tool, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = startX + col * (cardW + gapX);
+    const y = startY + row * (cardH + gapY);
+
+    const iconKey = String(tool.icon || tool.name || '').toLowerCase();
+    const meta = TOOL_ICONS[iconKey] || {
+      bg: theme.greens[3],
+      fg: '#ffffff',
+      glyph: String(tool.name || 'DEV').slice(0, 3).toUpperCase(),
+    };
+
+    const level = Math.max(1, Math.min(5, Number(tool.level) || 4));
+    const squares = Array.from({ length: 5 }, (_, s) => {
+      const fill = s < level ? theme.greens[Math.min(4, s + 1)] : theme.emptyCell;
+      return `<rect x="${x + 60 + s * 11}" y="${y + 39}" width="8" height="8" rx="1.5" fill="${fill}"/>`;
+    }).join('');
+
+    return `
+    <g class="stack-tile st-${i}">
+      <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="${x + 10}" y="${y + 11}" width="40" height="40" rx="7" fill="${meta.bg}"/>
+      <text x="${x + 30}" y="${y + 36}" font-size="${meta.glyph.length > 2 ? 12 : 15}" font-weight="800" text-anchor="middle" fill="${meta.fg}" class="mono">${esc(meta.glyph)}</text>
+      <text x="${x + 60}" y="${y + 27}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(tool.name, 14))}</text>
+      ${squares}
+    </g>`;
+  });
+
+  const tileRules = stack
+    .map((_, i) => {
+      const delay = (i * 0.14).toFixed(2);
+      return `.st-${i} { animation-delay: ${delay}s; }`;
+    })
+    .join('\n    ');
+
+  const css = `
+    .stack-tile {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flipIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes flipIn {
+      0%, 2% { opacity: 0; transform: perspective(400px) rotateY(90deg) scale(0.82); }
+      12% { opacity: 1; transform: perspective(400px) rotateY(-8deg) scale(1.03); }
+      18%, 88% { opacity: 1; transform: perspective(400px) rotateY(0deg) scale(1); }
+      96%, 100% { opacity: 0; transform: perspective(400px) rotateY(-90deg) scale(0.82); }
+    }
+    ${tileRules}
+  `;
+
+  const body = `
+  ${cardHeader(theme, 'tech.stack --blocks', `${stack.length} TOOLS`, width)}
+  ${blocks.join('\n')}
+  `;
+
+  return wrapSvg({
+    width,
+    height,
+    title: 'Tech Stack',
+    css,
+    body,
+    theme,
+  });
+}
+
+module.exports = { generateStack };

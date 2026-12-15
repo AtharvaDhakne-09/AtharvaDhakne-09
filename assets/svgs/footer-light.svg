@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="138" viewBox="0 0 840 138" role="img" aria-label="Footer - git push origin main">
+  <title>Footer - git push origin main</title>
+  <style>
+    * { box-sizing: border-box; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    
+    .cmd-line {
+      animation: cmdAppear 11s ease-out infinite;
+    }
+    @keyframes cmdAppear {
+      0% { opacity: 0; }
+      6%, 90% { opacity: 1; }
+      97%, 100% { opacity: 0; }
+    }
+
+    .prog-sq {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sqLoad 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes sqLoad {
+      0%, 8% { opacity: 0; transform: scale(0.3); }
+      14% { opacity: 1; transform: scale(1.15); }
+      18%, 88% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.3); }
+    }
+    .psq-0 { animation-delay: 0.70s; }
+    .psq-1 { animation-delay: 0.79s; }
+    .psq-2 { animation-delay: 0.88s; }
+    .psq-3 { animation-delay: 0.97s; }
+    .psq-4 { animation-delay: 1.06s; }
+    .psq-5 { animation-delay: 1.15s; }
+    .psq-6 { animation-delay: 1.24s; }
+    .psq-7 { animation-delay: 1.33s; }
+    .psq-8 { animation-delay: 1.42s; }
+    .psq-9 { animation-delay: 1.51s; }
+    .psq-10 { animation-delay: 1.60s; }
+    .psq-11 { animation-delay: 1.69s; }
+    .psq-12 { animation-delay: 1.78s; }
+    .psq-13 { animation-delay: 1.87s; }
+    .psq-14 { animation-delay: 1.96s; }
+    .psq-15 { animation-delay: 2.05s; }
+    .psq-16 { animation-delay: 2.14s; }
+    .psq-17 { animation-delay: 2.23s; }
+    .psq-18 { animation-delay: 2.32s; }
+    .psq-19 { animation-delay: 2.41s; }
+    .psq-20 { animation-delay: 2.50s; }
+    .psq-21 { animation-delay: 2.59s; }
+    .psq-22 { animation-delay: 2.68s; }
+    .psq-23 { animation-delay: 2.77s; }
+
+    .done-msg {
+      animation: doneReveal 11s ease-out infinite;
+    }
+    @keyframes doneReveal {
+      0%, 33% { opacity: 0; transform: translateY(4px); }
+      40%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+
+    .term-cursor {
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="137" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  
+  <rect x="18" y="16" width="804" height="106" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <!-- Command line -->
+  <g class="cmd-line">
+    <text x="36" y="42" font-size="13" font-weight="700" fill="#2da44e" class="mono">atharvadhakne-09@github</text>
+    <text x="224" y="42" font-size="13" fill="#656d76" class="mono">:~$ </text>
+    <text x="254" y="42" font-size="13" font-weight="600" fill="#1f2328" class="mono">git push origin main</text>
+  </g>
+
+  <!-- Square Progress Bar -->
+  <rect x="36" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="36" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-0"/>
+  <rect x="54" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="54" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-1"/>
+  <rect x="72" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="72" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-2"/>
+  <rect x="90" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="90" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-3"/>
+  <rect x="108" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="108" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-4"/>
+  <rect x="126" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="126" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-5"/>
+  <rect x="144" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="144" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-6"/>
+  <rect x="162" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="162" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="prog-sq psq-7"/>
+  <rect x="180" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="180" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-8"/>
+  <rect x="198" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="198" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-9"/>
+  <rect x="216" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="216" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-10"/>
+  <rect x="234" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="234" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-11"/>
+  <rect x="252" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="252" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-12"/>
+  <rect x="270" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="270" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-13"/>
+  <rect x="288" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="288" y="58" width="14" height="14" rx="3" fill="#40c463" class="prog-sq psq-14"/>
+  <rect x="306" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="306" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-15"/>
+  <rect x="324" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="324" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-16"/>
+  <rect x="342" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="342" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-17"/>
+  <rect x="360" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="360" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-18"/>
+  <rect x="378" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="378" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-19"/>
+  <rect x="396" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="396" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-20"/>
+  <rect x="414" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="414" y="58" width="14" height="14" rx="3" fill="#30a14e" class="prog-sq psq-21"/>
+  <rect x="432" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="432" y="58" width="14" height="14" rx="3" fill="#216e39" class="prog-sq psq-22"/>
+  <rect x="450" y="58" width="14" height="14" rx="3" fill="#ebedf0" opacity="0.5"/><rect x="450" y="58" width="14" height="14" rx="3" fill="#216e39" class="prog-sq psq-23"/>
+  <text x="480" y="70" font-size="12" font-weight="700" fill="#656d76" class="mono done-msg">100% · main -> main</text>
+
+  <!-- Result status -->
+  <g class="done-msg">
+    <rect x="36" y="88" width="12" height="12" rx="3" fill="#216e39"/>
+    <path d="M 39 94 L 41.2 96.2 L 45.2 91.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="56" y="98" font-size="13.5" font-weight="700" fill="#2da44e" class="mono">Everything up-to-date</text>
+    <rect x="236" y="87" width="8" height="13" rx="1.5" fill="#1f2328" class="term-cursor"/>
+  </g>
+  
+</svg>

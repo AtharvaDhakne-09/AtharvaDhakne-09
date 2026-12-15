@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="288" viewBox="0 0 840 288" role="img" aria-label="Tech Stack">
+  <title>Tech Stack</title>
+  <style>
+    * { box-sizing: border-box; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    
+    .stack-tile {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flipIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes flipIn {
+      0%, 2% { opacity: 0; transform: perspective(400px) rotateY(90deg) scale(0.82); }
+      12% { opacity: 1; transform: perspective(400px) rotateY(-8deg) scale(1.03); }
+      18%, 88% { opacity: 1; transform: perspective(400px) rotateY(0deg) scale(1); }
+      96%, 100% { opacity: 0; transform: perspective(400px) rotateY(-90deg) scale(0.82); }
+    }
+    .st-0 { animation-delay: 0.00s; }
+    .st-1 { animation-delay: 0.14s; }
+    .st-2 { animation-delay: 0.28s; }
+    .st-3 { animation-delay: 0.42s; }
+    .st-4 { animation-delay: 0.56s; }
+    .st-5 { animation-delay: 0.70s; }
+    .st-6 { animation-delay: 0.84s; }
+    .st-7 { animation-delay: 0.98s; }
+    .st-8 { animation-delay: 1.12s; }
+    .st-9 { animation-delay: 1.26s; }
+    .st-10 { animation-delay: 1.40s; }
+    .st-11 { animation-delay: 1.54s; }
+  
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="287" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  
+  
+  <g class="card-header">
+    <rect x="20" y="18" width="10" height="10" rx="2" fill="#216e39"/>
+    <rect x="33" y="18" width="10" height="10" rx="2" fill="#40c463"/>
+    <text x="52" y="27" font-size="13" font-weight="700" letter-spacing="0.4" fill="#1f2328" class="mono">tech.stack --blocks</text>
+    <text x="818" y="27" font-size="11.5" text-anchor="end" fill="#656d76" class="mono">12 TOOLS</text>
+    <line x1="20" y1="38" x2="820" y2="38" stroke="#d0d7de" stroke-width="1"/>
+  </g>
+  
+    <g class="stack-tile st-0">
+      <rect x="22" y="54" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="32" y="65" width="40" height="40" rx="7" fill="#3178c6"/>
+      <text x="52" y="90" font-size="15" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">TS</text>
+      <text x="82" y="81" font-size="13" font-weight="600" fill="#1f2328">TypeScript</text>
+      <rect x="82" y="93" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="93" y="93" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="104" y="93" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="115" y="93" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="126" y="93" width="8" height="8" rx="1.5" fill="#216e39"/>
+    </g>
+
+    <g class="stack-tile st-1">
+      <rect x="224" y="54" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="234" y="65" width="40" height="40" rx="7" fill="#f7df1e"/>
+      <text x="254" y="90" font-size="15" font-weight="800" text-anchor="middle" fill="#1f2328" class="mono">JS</text>
+      <text x="284" y="81" font-size="13" font-weight="600" fill="#1f2328">JavaScript</text>
+      <rect x="284" y="93" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="295" y="93" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="306" y="93" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="317" y="93" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="328" y="93" width="8" height="8" rx="1.5" fill="#216e39"/>
+    </g>
+
+    <g class="stack-tile st-2">
+      <rect x="426" y="54" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="436" y="65" width="40" height="40" rx="7" fill="#339933"/>
+      <text x="456" y="90" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">NJS</text>
+      <text x="486" y="81" font-size="13" font-weight="600" fill="#1f2328">Node.js</text>
+      <rect x="486" y="93" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="497" y="93" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="508" y="93" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="519" y="93" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="530" y="93" width="8" height="8" rx="1.5" fill="#216e39"/>
+    </g>
+
+    <g class="stack-tile st-3">
+      <rect x="628" y="54" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="638" y="65" width="40" height="40" rx="7" fill="#3776ab"/>
+      <text x="658" y="90" font-size="15" font-weight="800" text-anchor="middle" fill="#ffd43b" class="mono">PY</text>
+      <text x="688" y="81" font-size="13" font-weight="600" fill="#1f2328">Python</text>
+      <rect x="688" y="93" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="699" y="93" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="710" y="93" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="721" y="93" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="732" y="93" width="8" height="8" rx="1.5" fill="#216e39"/>
+    </g>
+
+    <g class="stack-tile st-4">
+      <rect x="22" y="128" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="32" y="139" width="40" height="40" rx="7" fill="#20232a"/>
+      <text x="52" y="164" font-size="15" font-weight="800" text-anchor="middle" fill="#61dafb" class="mono">⚛</text>
+      <text x="82" y="155" font-size="13" font-weight="600" fill="#1f2328">React</text>
+      <rect x="82" y="167" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="93" y="167" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="104" y="167" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="115" y="167" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="126" y="167" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-5">
+      <rect x="224" y="128" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="234" y="139" width="40" height="40" rx="7" fill="#111111"/>
+      <text x="254" y="164" font-size="15" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">N▲</text>
+      <text x="284" y="155" font-size="13" font-weight="600" fill="#1f2328">Next.js</text>
+      <rect x="284" y="167" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="295" y="167" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="306" y="167" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="317" y="167" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="328" y="167" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-6">
+      <rect x="426" y="128" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="436" y="139" width="40" height="40" rx="7" fill="#2496ed"/>
+      <text x="456" y="164" font-size="15" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">DK</text>
+      <text x="486" y="155" font-size="13" font-weight="600" fill="#1f2328">Docker</text>
+      <rect x="486" y="167" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="497" y="167" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="508" y="167" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="519" y="167" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="530" y="167" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-7">
+      <rect x="628" y="128" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="638" y="139" width="40" height="40" rx="7" fill="#336791"/>
+      <text x="658" y="164" font-size="15" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">PG</text>
+      <text x="688" y="155" font-size="13" font-weight="600" fill="#1f2328">PostgreSQL</text>
+      <rect x="688" y="167" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="699" y="167" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="710" y="167" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="721" y="167" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="732" y="167" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-8">
+      <rect x="22" y="202" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="32" y="213" width="40" height="40" rx="7" fill="#f05032"/>
+      <text x="52" y="238" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">GIT</text>
+      <text x="82" y="229" font-size="13" font-weight="600" fill="#1f2328">Git</text>
+      <rect x="82" y="241" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="93" y="241" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="104" y="241" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="115" y="241" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="126" y="241" width="8" height="8" rx="1.5" fill="#216e39"/>
+    </g>
+
+    <g class="stack-tile st-9">
+      <rect x="224" y="202" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="234" y="213" width="40" height="40" rx="7" fill="#333333"/>
+      <text x="254" y="238" font-size="12" font-weight="800" text-anchor="middle" fill="#fcc624" class="mono">LNX</text>
+      <text x="284" y="229" font-size="13" font-weight="600" fill="#1f2328">Linux</text>
+      <rect x="284" y="241" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="295" y="241" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="306" y="241" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="317" y="241" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="328" y="241" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-10">
+      <rect x="426" y="202" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="436" y="213" width="40" height="40" rx="7" fill="#e10098"/>
+      <text x="456" y="238" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">GQL</text>
+      <text x="486" y="229" font-size="13" font-weight="600" fill="#1f2328">GraphQL</text>
+      <rect x="486" y="241" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="497" y="241" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="508" y="241" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="519" y="241" width="8" height="8" rx="1.5" fill="#ebedf0"/><rect x="530" y="241" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+
+    <g class="stack-tile st-11">
+      <rect x="628" y="202" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="638" y="213" width="40" height="40" rx="7" fill="#232f3e"/>
+      <text x="658" y="238" font-size="12" font-weight="800" text-anchor="middle" fill="#ff9900" class="mono">AWS</text>
+      <text x="688" y="229" font-size="13" font-weight="600" fill="#1f2328">AWS</text>
+      <rect x="688" y="241" width="8" height="8" rx="1.5" fill="#9be9a8"/><rect x="699" y="241" width="8" height="8" rx="1.5" fill="#40c463"/><rect x="710" y="241" width="8" height="8" rx="1.5" fill="#30a14e"/><rect x="721" y="241" width="8" height="8" rx="1.5" fill="#216e39"/><rect x="732" y="241" width="8" height="8" rx="1.5" fill="#ebedf0"/>
+    </g>
+  
+</svg>
