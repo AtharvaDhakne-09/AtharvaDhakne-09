@@ -70,8 +70,7 @@ function generateFooter(theme, data) {
   const userHost = `${(data.config.username || 'dev').toLowerCase()}@github`;
 
   const body = `
-  <rect x="18" y="16" width="${width - 36}" height="${height - 32}" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-  <!-- Command line -->
+  <!-- Command line (borderless) -->
   <g class="cmd-line">
     <text x="36" y="42" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(userHost)}</text>
     <text x="${36 + userHost.length * 8 + 4}" y="42" font-size="13" fill="${theme.muted}" class="mono">:~$ </text>

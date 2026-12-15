@@ -185,12 +185,14 @@ async function fetchGitHubData(config) {
   let projects = [...(config.projects || [])];
 
   // Avatar is best-effort only; a failure never blocks the calendar.
+  // GitHub serves the .png endpoint as JPEG, so keep the raw bytes and let
+  // png-avatar.js decode PNG or JPEG (size=460 for a detailed 40x40 grid).
   try {
-    const avatarRes = await fetch(`https://github.com/${encodeURIComponent(username)}.png?size=80`, {
-      headers: { 'User-Agent': 'profile-readme-svg-generator' },
+    const avatarRes = await fetch(`https://github.com/${encodeURIComponent(username)}.png?size=460`, {
+      headers: { 'User-Agent': 'profile-readme-svg-generator', Accept: 'image/png,image/jpeg,*/*' },
       signal: AbortSignal.timeout(8000),
     });
-    if (avatarRes.ok && (avatarRes.headers.get('content-type') || '').includes('png')) {
+    if (avatarRes.ok) {
       avatarBuffer = Buffer.from(await avatarRes.arrayBuffer());
     }
   } catch (err) {

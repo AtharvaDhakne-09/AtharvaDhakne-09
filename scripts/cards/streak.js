@@ -99,22 +99,19 @@ function generateStreak(theme, data) {
 
   const body = `
   ${cardHeader(theme, 'contributions.calendar --highlight-streak', `${formatNumber(cal.totalContributions)} CONTRIBUTIONS`, width)}
-  <rect x="20" y="52" width="800" height="128" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
   ${squares.join('\n  ')}
 
-  <!-- Streak Summary Pills -->
-  <rect x="20" y="190" width="256" height="40" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="34" y="207" font-size="10" font-weight="600" fill="${theme.muted}" class="mono">YEAR CONTRIBUTIONS</text>
-  <text x="34" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(formatNumber(cal.totalContributions))}</text>
+  <!-- Streak Summary (borderless text) -->
+  <text x="32" y="207" font-size="10" font-weight="600" fill="${theme.muted}" class="mono">YEAR CONTRIBUTIONS</text>
+  <text x="32" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(formatNumber(cal.totalContributions))}</text>
 
-  <rect x="292" y="190" width="256" height="40" rx="8" fill="${theme.cardBg}" stroke="${theme.greens[4]}" stroke-opacity="0.7" stroke-width="1"/>
-  <text x="306" y="207" font-size="10" font-weight="600" fill="${theme.accent}" class="mono">LONGEST STREAK</text>
-  <text x="306" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(String(cal.longestStreak))} days</text>
-  <text x="536" y="222" font-size="10" text-anchor="end" fill="${theme.muted}" class="mono">${esc(streakRangeLabel)}</text>
+  <rect x="292" y="195" width="9" height="9" rx="1.5" fill="${theme.greens[4]}"/>
+  <text x="308" y="203" font-size="10" font-weight="600" fill="${theme.accent}" class="mono">LONGEST STREAK</text>
+  <text x="308" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(String(cal.longestStreak))} days</text>
+  <text x="548" y="222" font-size="10" text-anchor="end" fill="${theme.muted}" class="mono">${esc(streakRangeLabel)}</text>
 
-  <rect x="564" y="190" width="256" height="40" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="578" y="207" font-size="10" font-weight="600" fill="${theme.muted}" class="mono">CURRENT STREAK</text>
-  <text x="578" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(String(cal.currentStreak))} days</text>
+  <text x="564" y="207" font-size="10" font-weight="600" fill="${theme.muted}" class="mono">CURRENT STREAK</text>
+  <text x="564" y="223" font-size="14" font-weight="800" fill="${theme.text}" class="mono">${esc(String(cal.currentStreak))} days</text>
   `;
 
   return wrapSvg({

@@ -3,10 +3,13 @@
   "displayName": "ATHARVA DHAKNE",
   "handle": "@AtharvaDhakne-09",
   "tagline": "Best thing about time is that, IT CHANGES",
+  "subtitle": "AI & Systems Engineer | Cybersecurity · Agentic AI · Cloud",
+  "location": "India",
   "avatarPath": "assets/avatar.png",
   "about": [
     {
       "hash": "a1f4c92",
+      "date": "2026-12-15",
       "branch": "HEAD -> main",
       "color": "green",
       "title": "AI & Systems Engineer | Security-Minded Builder",
@@ -14,6 +17,7 @@
     },
     {
       "hash": "7d3e81b",
+      "date": "2026-12-08",
       "branch": "feat/stack",
       "color": "blue",
       "title": "Focused on Agentic AI, Cloud & Cybersecurity",
@@ -21,6 +25,7 @@
     },
     {
       "hash": "4c92b05",
+      "date": "2026-11-30",
       "branch": "feat/explore",
       "color": "purple",
       "title": "Exploring AI/ML, Network Telemetry & Observability",
@@ -28,6 +33,7 @@
     },
     {
       "hash": "1e08a7f",
+      "date": "2026-11-21",
       "branch": "origin/main",
       "color": "amber",
       "title": "Always shipping, learning & collaborating",

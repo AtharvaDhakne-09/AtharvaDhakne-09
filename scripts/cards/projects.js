@@ -14,11 +14,10 @@ function renderProjectCardContent(theme, project, x, y, w, h, idx) {
   return `
   <a href="${esc(project.url || 'https://github.com')}" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-${idx}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
       <rect x="${x + 16}" y="${y + 16}" width="12" height="14" rx="2" fill="none" stroke="${theme.muted}" stroke-width="1.6"/>
       <line x1="${x + 20}" y1="${y + 20}" x2="${x + 24}" y2="${y + 20}" stroke="${theme.accent}" stroke-width="1.6"/>
-      <text x="${x + 36}" y="${y + 27}" font-size="14" font-weight="700" fill="${theme.accents.blue}" class="mono">${esc(truncate(project.name, 26))}</text>
+      <text x="${x + 36}" y="${y + 27}" font-size="14" font-weight="700" fill="${theme.accent}" class="mono">${esc(truncate(project.name, 26))}</text>
       ${squares}
 
       <text x="${x + 16}" y="${y + 54}" font-size="12" fill="${theme.muted}">${esc(desc)}</text>

@@ -2,24 +2,25 @@
 
 const { esc, truncate, wrapSvg, cardHeader } = require('../lib/themes');
 
-// Crisp self-contained vector badges/monograms for domain skills (zero external URLs)
+// Monochrome-red badges for domain skills (zero external URLs), matching the
+// global red contribution-square palette instead of per-vendor colors.
 const TOOL_ICONS = {
-  sec: { bg: '#dc2626', fg: '#ffffff', glyph: 'SEC' },
-  cybersecurity: { bg: '#dc2626', fg: '#ffffff', glyph: 'SEC' },
-  ai: { bg: '#7c3aed', fg: '#ffffff', glyph: 'AI' },
-  'ai / ml': { bg: '#7c3aed', fg: '#ffffff', glyph: 'AI' },
-  agt: { bg: '#0d9488', fg: '#ffffff', glyph: 'AGT' },
-  'agentic ai': { bg: '#0d9488', fg: '#ffffff', glyph: 'AGT' },
-  cld: { bg: '#0284c7', fg: '#ffffff', glyph: 'CLD' },
-  cloud: { bg: '#0284c7', fg: '#ffffff', glyph: 'CLD' },
-  py: { bg: '#3776ab', fg: '#ffd43b', glyph: 'PY' },
-  python: { bg: '#3776ab', fg: '#ffd43b', glyph: 'PY' },
-  lnx: { bg: '#334155', fg: '#facc15', glyph: 'LNX' },
-  linux: { bg: '#334155', fg: '#facc15', glyph: 'LNX' },
-  dkr: { bg: '#2496ed', fg: '#ffffff', glyph: 'DKR' },
-  docker: { bg: '#2496ed', fg: '#ffffff', glyph: 'DKR' },
-  net: { bg: '#ea580c', fg: '#ffffff', glyph: 'NET' },
-  networking: { bg: '#ea580c', fg: '#ffffff', glyph: 'NET' },
+  sec: { bg: '#DC2626', fg: '#ffffff', glyph: 'SEC' },
+  cybersecurity: { bg: '#DC2626', fg: '#ffffff', glyph: 'SEC' },
+  ai: { bg: '#991B1B', fg: '#ffffff', glyph: 'AI' },
+  'ai / ml': { bg: '#991B1B', fg: '#ffffff', glyph: 'AI' },
+  agt: { bg: '#B91C1C', fg: '#ffffff', glyph: 'AGT' },
+  'agentic ai': { bg: '#B91C1C', fg: '#ffffff', glyph: 'AGT' },
+  cld: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'CLD' },
+  cloud: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'CLD' },
+  py: { bg: '#DC2626', fg: '#ffffff', glyph: 'PY' },
+  python: { bg: '#DC2626', fg: '#ffffff', glyph: 'PY' },
+  lnx: { bg: '#991B1B', fg: '#ffffff', glyph: 'LNX' },
+  linux: { bg: '#991B1B', fg: '#ffffff', glyph: 'LNX' },
+  dkr: { bg: '#B91C1C', fg: '#ffffff', glyph: 'DKR' },
+  docker: { bg: '#B91C1C', fg: '#ffffff', glyph: 'DKR' },
+  net: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'NET' },
+  networking: { bg: '#7F1D1D', fg: '#ffffff', glyph: 'NET' },
 };
 
 function generateStack(theme, data) {
@@ -57,7 +58,6 @@ function generateStack(theme, data) {
 
     return `
     <g class="stack-tile st-${i}">
-      <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
       <rect x="${x + 10}" y="${y + 11}" width="40" height="40" rx="7" fill="${meta.bg}"/>
       <text x="${x + 30}" y="${y + 36}" font-size="${badgeGlyph.length > 2 ? 12 : 15}" font-weight="800" text-anchor="middle" fill="${meta.fg}" class="mono">${esc(badgeGlyph)}</text>
       <text x="${x + 60}" y="${y + 27}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(tool.name, 14))}</text>

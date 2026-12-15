@@ -33,7 +33,7 @@ function generateHeader(theme, data) {
       const y = avY + r * avPitch;
       const wave = (r + c) % 10;
       avatarRects.push(
-        `<rect x="${x}" y="${y}" width="${avCell}" height="${avCell}" rx="1" fill="${theme.greens[level]}" class="av av-w${wave}"/>`
+        `<rect x="${x}" y="${y}" width="${avCell}" height="${avCell}" rx="1" fill="${(theme.avatarRamp || theme.greens)[level]}" class="av av-w${wave}"/>`
       );
     }
   }
@@ -141,30 +141,42 @@ function generateHeader(theme, data) {
     const usernameX = 274;
     const GAP = 14;
     const quoteX = Math.round(usernameX + handle.length * 13 * 0.6 + GAP);
-    const cardRightInner = 242 + 578 - 14; // card x=242 w=578, 14px inner padding
+    const cardRightInner = width - 20; // borderless: keep clear of the right edge
     const maxQuoteChars = Math.max(10, Math.floor((cardRightInner - quoteX) / (12.5 * 0.55)));
-    return { handle, usernameX, quoteX, maxQuoteChars };
+    // Second borderless line: mono subtitle + accent dot + location.
+    const subText = config.subtitle || '';
+    const location = config.location || '';
+    const subCharW = 12 * 0.6; // 12px monospace advance (conservative)
+    const locTextW = location.length * 11 * 0.6;
+    const locGap = location ? 20 : 0;
+    const maxSubChars = Math.max(
+      10,
+      Math.floor((cardRightInner - usernameX - locGap - locTextW - 14) / subCharW)
+    );
+    const subShown =
+      subText.length > maxSubChars ? subText.slice(0, Math.max(0, maxSubChars - 3)) + '...' : subText;
+    const locX = Math.round(usernameX + subShown.length * subCharW + locGap);
+    return { handle, usernameX, quoteX, maxQuoteChars, subText, location, locX, maxSubChars };
   })();
 
   const body = `
-  <!-- 40x40 Avatar Photo Grid -->
-  <rect x="18" y="24" width="211" height="211" rx="10" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <!-- 40x40 Avatar Photo Grid (borderless) -->
   <g class="avatar-grid">
     ${avatarRects.join('\n    ')}
   </g>
   <text x="123" y="249" font-size="10" text-anchor="middle" fill="${theme.muted}" class="mono">40×40 PIXEL MATRIX</text>
 
-  <!-- Name Contribution Matrix -->
-  <rect x="242" y="24" width="578" height="162" rx="10" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <!-- Name Contribution Matrix (borderless) -->
   <g class="name-matrix">
     ${nameRects.join('\n    ')}
   </g>
 
-  <!-- Profile Subtitle & Status -->
-  <rect x="242" y="196" width="578" height="44" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-  <rect x="256" y="212" width="10" height="10" rx="2" fill="${theme.greens[4]}" class="cursor-blink"/>
-  <text x="${subtitle.usernameX}" y="222" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(subtitle.handle)}</text>
-  <text x="${subtitle.quoteX}" y="222" font-size="12.5" fill="${theme.muted}">${esc(truncate(config.tagline, subtitle.maxQuoteChars))}</text>
+  <!-- Profile Subtitle & Status (borderless monospace lines) -->
+  <rect x="256" y="204" width="10" height="10" rx="2" fill="${theme.greens[4]}" class="cursor-blink"/>
+  <text x="${subtitle.usernameX}" y="214" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(subtitle.handle)}</text>
+  <text x="${subtitle.quoteX}" y="214" font-size="12.5" fill="${theme.muted}">${esc(truncate(config.tagline, subtitle.maxQuoteChars))}</text>
+  <text x="${subtitle.usernameX}" y="238" font-size="12" fill="${theme.muted}" class="mono">${esc(truncate(subtitle.subText, subtitle.maxSubChars))}</text>
+  ${subtitle.location ? `<rect x="${subtitle.locX}" y="228" width="7" height="7" rx="1.5" fill="${theme.accent}"/><text x="${subtitle.locX + 13}" y="236" font-size="11" fill="${theme.muted}" class="mono">${esc(subtitle.location)}</text>` : ''}
   `;
 
   return wrapSvg({

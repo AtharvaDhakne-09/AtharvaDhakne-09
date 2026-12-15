@@ -3,46 +3,52 @@
 const THEMES = {
   dark: {
     name: 'dark',
-    bg: '#0d1117',
-    cardBg: '#161b22',
-    surface: '#21262d',
-    border: '#30363d',
-    text: '#e6edf3',
-    muted: '#8b949e',
-    subtle: '#484f58',
-    greens: ['#1b222c', '#0e4429', '#006d32', '#26a641', '#39d353'],
-    emptyCell: '#1b222c',
-    accent: '#39d353',
+    // Borderless raw-terminal palette: pure black bg, neon-red monochrome ramp.
+    // (`greens` kept as the name for the 0..4 contribution ramp used everywhere.)
+    bg: '#050505',
+    cardBg: '#050505',
+    surface: '#121212',
+    border: '#050505',
+    text: '#F5F5F5',
+    muted: '#737373',
+    subtle: '#3f3f3f',
+    greens: ['#171717', '#3F0A0A', '#7F1D1D', '#B91C1C', '#FF1E1E'],
+    avatarRamp: ['#050505', '#3F0A0A', '#7F1D1D', '#B91C1C', '#FF1E1E'],
+    emptyCell: '#171717',
+    accent: '#FF1E1E',
     accents: {
-      green: '#39d353',
-      blue: '#58a6ff',
-      purple: '#bc8cff',
-      amber: '#d29922',
-      red: '#f85149',
-      cyan: '#39c5cf',
+      green: '#FF1E1E',
+      blue: '#FF1E1E',
+      purple: '#B91C1C',
+      amber: '#7F1D1D',
+      red: '#FF1E1E',
+      cyan: '#B91C1C',
     },
     monoFont: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
     sansFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
   },
   light: {
     name: 'light',
-    bg: '#ffffff',
-    cardBg: '#f6f8fa',
-    surface: '#eaeef2',
-    border: '#d0d7de',
-    text: '#1f2328',
-    muted: '#656d76',
-    subtle: '#afb8c1',
-    greens: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
-    emptyCell: '#ebedf0',
-    accent: '#2da44e',
+    // Borderless raw-terminal palette: clean white bg, crimson monochrome ramp.
+    bg: '#FFFFFF',
+    cardBg: '#FFFFFF',
+    surface: '#F5F5F5',
+    border: '#FFFFFF',
+    text: '#171717',
+    muted: '#737373',
+    subtle: '#d4d4d4',
+    greens: ['#EDEDED', '#FECACA', '#F87171', '#DC2626', '#991B1B'],
+    // Photo luminance ramp on white: bright pixels -> pale pink, shadows -> dark crimson.
+    avatarRamp: ['#991B1B', '#DC2626', '#F87171', '#FCA5A5', '#FECACA'],
+    emptyCell: '#EDEDED',
+    accent: '#DC2626',
     accents: {
-      green: '#1a7f37',
-      blue: '#0969da',
-      purple: '#8250df',
-      amber: '#9a6700',
-      red: '#cf222e',
-      cyan: '#1b7c83',
+      green: '#DC2626',
+      blue: '#DC2626',
+      purple: '#991B1B',
+      amber: '#B91C1C',
+      red: '#DC2626',
+      cyan: '#991B1B',
     },
     monoFont: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
     sansFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
@@ -100,20 +106,19 @@ function wrapSvg({ width, height, title, css, body, theme }) {
     .mono { font-family: ${theme.monoFont}; }
     ${css || ''}
   </style>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="0" y="0" width="${width}" height="${height}" fill="${theme.bg}"/>
   ${body}
 </svg>
 `;
 }
 
 function cardHeader(theme, title, rightLabel, width) {
+  // Minimal borderless section header: tiny accent square + mono command text.
   return `
   <g class="card-header">
-    <rect x="20" y="18" width="10" height="10" rx="2" fill="${theme.greens[4]}"/>
-    <rect x="33" y="18" width="10" height="10" rx="2" fill="${theme.greens[2]}"/>
-    <text x="52" y="27" font-size="13" font-weight="700" letter-spacing="0.4" fill="${theme.text}" class="mono">${esc(title)}</text>
-    ${rightLabel ? `<text x="${width - 22}" y="27" font-size="11.5" text-anchor="end" fill="${theme.muted}" class="mono">${esc(rightLabel)}</text>` : ''}
-    <line x1="20" y1="38" x2="${width - 20}" y2="38" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="20" y="19" width="9" height="9" rx="1.5" fill="${theme.greens[4]}"/>
+    <text x="38" y="28" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="${theme.text}" class="mono">${esc(title)}</text>
+    ${rightLabel ? `<text x="${width - 20}" y="28" font-size="11" text-anchor="end" fill="${theme.muted}" class="mono">${esc(rightLabel)}</text>` : ''}
   </g>`;
 }
 

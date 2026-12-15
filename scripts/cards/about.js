@@ -26,19 +26,26 @@ function generateAbout(theme, data) {
       branchPath = `<path d="M ${mainLineX} ${cy - 22} C ${mainLineX} ${cy - 8}, ${branchLineX} ${cy - 14}, ${branchLineX} ${cy} L ${branchLineX} ${cy + 14} C ${branchLineX} ${cy + 26}, ${mainLineX} ${cy + 20}, ${mainLineX} ${cy + 34}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="140" class="branch-seg bs-${idx}"/>`;
     }
 
+    // Borderless inline layout: hash, then (branch), then the message;
+    // date right-aligned. Mono advance estimates keep inline items separated.
+    const hashText = item.hash || 'a1b2c3d';
+    const branchText = '(' + (item.branch || 'main') + ')';
+    const hashX = 100;
+    const branchX = Math.round(hashX + hashText.length * 11 * 0.6 + 10);
+    const titleX = Math.round(branchX + branchText.length * 11 * 0.6 + 14);
+    const maxTitleChars = Math.max(10, Math.floor((width - 104 - titleX) / (13 * 0.55)));
+
     return `
     ${branchPath}
     <g class="commit-row cr-${idx}">
       <!-- Commit square marker -->
       <rect x="${nodeX - 6}" y="${cy - 6}" width="12" height="12" rx="3" fill="${color}" stroke="${theme.bg}" stroke-width="2"/>
-      <!-- Hash badge -->
-      <rect x="100" y="${cy - 11}" width="64" height="20" rx="4" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-      <text x="132" y="${cy + 3}" font-size="11" text-anchor="middle" fill="${color}" class="mono">${esc(item.hash || 'a1b2c3d')}</text>
-      <!-- Branch tag -->
-      <rect x="172" y="${cy - 11}" width="110" height="20" rx="4" fill="${theme.cardBg}" stroke="${color}" stroke-opacity="0.5" stroke-width="1"/>
-      <text x="227" y="${cy + 3}" font-size="10.5" text-anchor="middle" fill="${theme.text}" class="mono">${esc(truncate(item.branch || 'main', 14))}</text>
+      <!-- Hash + branch, inline (no pills) -->
+      <text x="${hashX}" y="${cy + 3}" font-size="11.5" font-weight="700" fill="${color}" class="mono">${esc(hashText)}</text>
+      <text x="${branchX}" y="${cy + 3}" font-size="11" fill="${color}" class="mono">${esc(branchText)}</text>
       <!-- Commit message -->
-      <text x="296" y="${cy + 3}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(item.title, 58))}</text>
+      <text x="${titleX}" y="${cy + 3}" font-size="13" font-weight="600" fill="${theme.text}">${esc(truncate(item.title, maxTitleChars))}</text>
+      ${item.date ? `<text x="${width - 20}" y="${cy + 3}" font-size="11" text-anchor="end" fill="${theme.muted}" class="mono">${esc(item.date)}</text>` : ''}
       <text x="100" y="${cy + 21}" font-size="11.5" fill="${theme.muted}" class="mono">${esc(truncate(item.detail, 86))}</text>
     </g>`;
   });
@@ -77,7 +84,7 @@ function generateAbout(theme, data) {
   `;
 
   const body = `
-  ${cardHeader(theme, 'git log --graph --oneline --all', 'ABOUT', width)}
+  ${cardHeader(theme, 'about  git log --graph --oneline --all', '', width)}
   <!-- Main trunk line -->
   <line x1="${mainLineX}" y1="${startY + 12}" x2="${mainLineX}" y2="${startY + 12 + totalRailLen}" stroke="${theme.greens[3]}" stroke-width="2.5" stroke-linecap="round" class="main-rail"/>
   ${commitSvg.join('\n')}

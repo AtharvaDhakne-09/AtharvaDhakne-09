@@ -33,94 +33,88 @@
   .ps-4 { animation-delay: 1.2s; }
 
   </style>
-  <rect x="0.5" y="0.5" width="839" height="295" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <rect x="0" y="0" width="840" height="296" fill="#050505"/>
   
   
   <g class="card-header">
-    <rect x="20" y="18" width="10" height="10" rx="2" fill="#39d353"/>
-    <rect x="33" y="18" width="10" height="10" rx="2" fill="#006d32"/>
-    <text x="52" y="27" font-size="13" font-weight="700" letter-spacing="0.4" fill="#e6edf3" class="mono">featured.projects --page 1/1</text>
-    <text x="818" y="27" font-size="11.5" text-anchor="end" fill="#8b949e" class="mono">CLICK TO OPEN REPO</text>
-    <line x1="20" y1="38" x2="820" y2="38" stroke="#30363d" stroke-width="1"/>
+    <rect x="20" y="19" width="9" height="9" rx="1.5" fill="#FF1E1E"/>
+    <text x="38" y="28" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="#F5F5F5" class="mono">featured.projects --page 1/1</text>
+    <text x="820" y="28" font-size="11" text-anchor="end" fill="#737373" class="mono">CLICK TO OPEN REPO</text>
   </g>
   
   <a href="https://github.com/AtharvaDhakne-09/Plastic-Segregation" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-0">
-      <rect x="20" y="54" width="392" height="104" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
-      <rect x="36" y="70" width="12" height="14" rx="2" fill="none" stroke="#8b949e" stroke-width="1.6"/>
-      <line x1="40" y1="74" x2="44" y2="74" stroke="#39d353" stroke-width="1.6"/>
-      <text x="56" y="81" font-size="14" font-weight="700" fill="#58a6ff" class="mono">Plastic-Segregation</text>
-      <rect x="336" y="72" width="8" height="8" rx="1.5" fill="#0e4429" class="p-sq ps-0"/><rect x="347" y="72" width="8" height="8" rx="1.5" fill="#006d32" class="p-sq ps-1"/><rect x="358" y="72" width="8" height="8" rx="1.5" fill="#26a641" class="p-sq ps-2"/><rect x="369" y="72" width="8" height="8" rx="1.5" fill="#39d353" class="p-sq ps-3"/><rect x="380" y="72" width="8" height="8" rx="1.5" fill="#0e4429" class="p-sq ps-4"/>
+      <rect x="36" y="70" width="12" height="14" rx="2" fill="none" stroke="#737373" stroke-width="1.6"/>
+      <line x1="40" y1="74" x2="44" y2="74" stroke="#FF1E1E" stroke-width="1.6"/>
+      <text x="56" y="81" font-size="14" font-weight="700" fill="#FF1E1E" class="mono">Plastic-Segregation</text>
+      <rect x="336" y="72" width="8" height="8" rx="1.5" fill="#3F0A0A" class="p-sq ps-0"/><rect x="347" y="72" width="8" height="8" rx="1.5" fill="#7F1D1D" class="p-sq ps-1"/><rect x="358" y="72" width="8" height="8" rx="1.5" fill="#B91C1C" class="p-sq ps-2"/><rect x="369" y="72" width="8" height="8" rx="1.5" fill="#FF1E1E" class="p-sq ps-3"/><rect x="380" y="72" width="8" height="8" rx="1.5" fill="#3F0A0A" class="p-sq ps-4"/>
 
-      <text x="36" y="108" font-size="12" fill="#8b949e">AI-powered plastic waste segregation &amp; recycling sy...</text>
+      <text x="36" y="108" font-size="12" fill="#737373">AI-powered plastic waste segregation &amp; recycling sy...</text>
 
       <!-- Bottom metadata -->
       <rect x="36" y="130" width="10" height="10" rx="2.5" fill="#3572a5"/>
-      <text x="52" y="139" font-size="11.5" fill="#e6edf3" class="mono">Python</text>
+      <text x="52" y="139" font-size="11.5" fill="#F5F5F5" class="mono">Python</text>
 
-      <text x="320" y="139" font-size="11.5" fill="#8b949e" class="mono">★ 0</text>
-      <text x="376" y="139" font-size="11.5" fill="#8b949e" class="mono">⑂ 0</text>
+      <text x="320" y="139" font-size="11.5" fill="#737373" class="mono">★ 0</text>
+      <text x="376" y="139" font-size="11.5" fill="#737373" class="mono">⑂ 0</text>
     </g>
   </a>
   
   <a href="https://github.com/AtharvaDhakne-09/Network-Packet-Montoring" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-1">
-      <rect x="428" y="54" width="392" height="104" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
-      <rect x="444" y="70" width="12" height="14" rx="2" fill="none" stroke="#8b949e" stroke-width="1.6"/>
-      <line x1="448" y1="74" x2="452" y2="74" stroke="#39d353" stroke-width="1.6"/>
-      <text x="464" y="81" font-size="14" font-weight="700" fill="#58a6ff" class="mono">Network-Packet-Montoring</text>
-      <rect x="744" y="72" width="8" height="8" rx="1.5" fill="#006d32" class="p-sq ps-1"/><rect x="755" y="72" width="8" height="8" rx="1.5" fill="#26a641" class="p-sq ps-2"/><rect x="766" y="72" width="8" height="8" rx="1.5" fill="#39d353" class="p-sq ps-3"/><rect x="777" y="72" width="8" height="8" rx="1.5" fill="#0e4429" class="p-sq ps-4"/><rect x="788" y="72" width="8" height="8" rx="1.5" fill="#006d32" class="p-sq ps-0"/>
+      <rect x="444" y="70" width="12" height="14" rx="2" fill="none" stroke="#737373" stroke-width="1.6"/>
+      <line x1="448" y1="74" x2="452" y2="74" stroke="#FF1E1E" stroke-width="1.6"/>
+      <text x="464" y="81" font-size="14" font-weight="700" fill="#FF1E1E" class="mono">Network-Packet-Montoring</text>
+      <rect x="744" y="72" width="8" height="8" rx="1.5" fill="#7F1D1D" class="p-sq ps-1"/><rect x="755" y="72" width="8" height="8" rx="1.5" fill="#B91C1C" class="p-sq ps-2"/><rect x="766" y="72" width="8" height="8" rx="1.5" fill="#FF1E1E" class="p-sq ps-3"/><rect x="777" y="72" width="8" height="8" rx="1.5" fill="#3F0A0A" class="p-sq ps-4"/><rect x="788" y="72" width="8" height="8" rx="1.5" fill="#7F1D1D" class="p-sq ps-0"/>
 
-      <text x="444" y="108" font-size="12" fill="#8b949e">Real-time network packet monitoring and traffic ins...</text>
+      <text x="444" y="108" font-size="12" fill="#737373">Real-time network packet monitoring and traffic ins...</text>
 
       <!-- Bottom metadata -->
       <rect x="444" y="130" width="10" height="10" rx="2.5" fill="#3178c6"/>
-      <text x="460" y="139" font-size="11.5" fill="#e6edf3" class="mono">TypeScript</text>
+      <text x="460" y="139" font-size="11.5" fill="#F5F5F5" class="mono">TypeScript</text>
 
-      <text x="728" y="139" font-size="11.5" fill="#8b949e" class="mono">★ 0</text>
-      <text x="784" y="139" font-size="11.5" fill="#8b949e" class="mono">⑂ 0</text>
+      <text x="728" y="139" font-size="11.5" fill="#737373" class="mono">★ 0</text>
+      <text x="784" y="139" font-size="11.5" fill="#737373" class="mono">⑂ 0</text>
     </g>
   </a>
   
   <a href="https://github.com/AtharvaDhakne-09/OpenObserve" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-2">
-      <rect x="20" y="172" width="392" height="104" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
-      <rect x="36" y="188" width="12" height="14" rx="2" fill="none" stroke="#8b949e" stroke-width="1.6"/>
-      <line x1="40" y1="192" x2="44" y2="192" stroke="#39d353" stroke-width="1.6"/>
-      <text x="56" y="199" font-size="14" font-weight="700" fill="#58a6ff" class="mono">OpenObserve</text>
-      <rect x="336" y="190" width="8" height="8" rx="1.5" fill="#26a641" class="p-sq ps-2"/><rect x="347" y="190" width="8" height="8" rx="1.5" fill="#39d353" class="p-sq ps-3"/><rect x="358" y="190" width="8" height="8" rx="1.5" fill="#0e4429" class="p-sq ps-4"/><rect x="369" y="190" width="8" height="8" rx="1.5" fill="#006d32" class="p-sq ps-0"/><rect x="380" y="190" width="8" height="8" rx="1.5" fill="#26a641" class="p-sq ps-1"/>
+      <rect x="36" y="188" width="12" height="14" rx="2" fill="none" stroke="#737373" stroke-width="1.6"/>
+      <line x1="40" y1="192" x2="44" y2="192" stroke="#FF1E1E" stroke-width="1.6"/>
+      <text x="56" y="199" font-size="14" font-weight="700" fill="#FF1E1E" class="mono">OpenObserve</text>
+      <rect x="336" y="190" width="8" height="8" rx="1.5" fill="#B91C1C" class="p-sq ps-2"/><rect x="347" y="190" width="8" height="8" rx="1.5" fill="#FF1E1E" class="p-sq ps-3"/><rect x="358" y="190" width="8" height="8" rx="1.5" fill="#3F0A0A" class="p-sq ps-4"/><rect x="369" y="190" width="8" height="8" rx="1.5" fill="#7F1D1D" class="p-sq ps-0"/><rect x="380" y="190" width="8" height="8" rx="1.5" fill="#B91C1C" class="p-sq ps-1"/>
 
-      <text x="36" y="226" font-size="12" fill="#8b949e">Observability, logging, and system telemetry explor...</text>
+      <text x="36" y="226" font-size="12" fill="#737373">Observability, logging, and system telemetry explor...</text>
 
       <!-- Bottom metadata -->
       <rect x="36" y="248" width="10" height="10" rx="2.5" fill="#3572a5"/>
-      <text x="52" y="257" font-size="11.5" fill="#e6edf3" class="mono">Python</text>
+      <text x="52" y="257" font-size="11.5" fill="#F5F5F5" class="mono">Python</text>
 
-      <text x="320" y="257" font-size="11.5" fill="#8b949e" class="mono">★ 0</text>
-      <text x="376" y="257" font-size="11.5" fill="#8b949e" class="mono">⑂ 0</text>
+      <text x="320" y="257" font-size="11.5" fill="#737373" class="mono">★ 0</text>
+      <text x="376" y="257" font-size="11.5" fill="#737373" class="mono">⑂ 0</text>
     </g>
   </a>
   
   <a href="https://github.com/AtharvaDhakne-09/Chronic-Disease-Prediction" target="_blank" rel="noopener noreferrer">
     <g class="proj-card pc-3">
-      <rect x="428" y="172" width="392" height="104" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
       <!-- Repo icon (pixel book/folder) -->
-      <rect x="444" y="188" width="12" height="14" rx="2" fill="none" stroke="#8b949e" stroke-width="1.6"/>
-      <line x1="448" y1="192" x2="452" y2="192" stroke="#39d353" stroke-width="1.6"/>
-      <text x="464" y="199" font-size="14" font-weight="700" fill="#58a6ff" class="mono">Chronic-Disease-Prediction</text>
-      <rect x="744" y="190" width="8" height="8" rx="1.5" fill="#39d353" class="p-sq ps-3"/><rect x="755" y="190" width="8" height="8" rx="1.5" fill="#0e4429" class="p-sq ps-4"/><rect x="766" y="190" width="8" height="8" rx="1.5" fill="#006d32" class="p-sq ps-0"/><rect x="777" y="190" width="8" height="8" rx="1.5" fill="#26a641" class="p-sq ps-1"/><rect x="788" y="190" width="8" height="8" rx="1.5" fill="#39d353" class="p-sq ps-2"/>
+      <rect x="444" y="188" width="12" height="14" rx="2" fill="none" stroke="#737373" stroke-width="1.6"/>
+      <line x1="448" y1="192" x2="452" y2="192" stroke="#FF1E1E" stroke-width="1.6"/>
+      <text x="464" y="199" font-size="14" font-weight="700" fill="#FF1E1E" class="mono">Chronic-Disease-Prediction</text>
+      <rect x="744" y="190" width="8" height="8" rx="1.5" fill="#FF1E1E" class="p-sq ps-3"/><rect x="755" y="190" width="8" height="8" rx="1.5" fill="#3F0A0A" class="p-sq ps-4"/><rect x="766" y="190" width="8" height="8" rx="1.5" fill="#7F1D1D" class="p-sq ps-0"/><rect x="777" y="190" width="8" height="8" rx="1.5" fill="#B91C1C" class="p-sq ps-1"/><rect x="788" y="190" width="8" height="8" rx="1.5" fill="#FF1E1E" class="p-sq ps-2"/>
 
-      <text x="444" y="226" font-size="12" fill="#8b949e">Machine learning pipeline for chronic disease risk ...</text>
+      <text x="444" y="226" font-size="12" fill="#737373">Machine learning pipeline for chronic disease risk ...</text>
 
       <!-- Bottom metadata -->
       <rect x="444" y="248" width="10" height="10" rx="2.5" fill="#3572a5"/>
-      <text x="460" y="257" font-size="11.5" fill="#e6edf3" class="mono">Python</text>
+      <text x="460" y="257" font-size="11.5" fill="#F5F5F5" class="mono">Python</text>
 
-      <text x="728" y="257" font-size="11.5" fill="#8b949e" class="mono">★ 0</text>
-      <text x="784" y="257" font-size="11.5" fill="#8b949e" class="mono">⑂ 0</text>
+      <text x="728" y="257" font-size="11.5" fill="#737373" class="mono">★ 0</text>
+      <text x="784" y="257" font-size="11.5" fill="#737373" class="mono">⑂ 0</text>
     </g>
   </a>
   

@@ -32,70 +32,56 @@
   .bd-3 { animation-delay: 1.2s; }
 
   </style>
-  <rect x="0.5" y="0.5" width="839" height="131" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="0" y="0" width="840" height="132" fill="#FFFFFF"/>
   
   
   <g class="card-header">
-    <rect x="20" y="18" width="10" height="10" rx="2" fill="#216e39"/>
-    <rect x="33" y="18" width="10" height="10" rx="2" fill="#40c463"/>
-    <text x="52" y="27" font-size="13" font-weight="700" letter-spacing="0.4" fill="#1f2328" class="mono">connect.links --social</text>
-    <text x="818" y="27" font-size="11.5" text-anchor="end" fill="#656d76" class="mono">INSTAGRAM · GITHUB · LINKEDIN · EMAIL</text>
-    <line x1="20" y1="38" x2="820" y2="38" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="20" y="19" width="9" height="9" rx="1.5" fill="#991B1B"/>
+    <text x="38" y="28" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="#171717" class="mono">connect.links --social</text>
+    <text x="820" y="28" font-size="11" text-anchor="end" fill="#737373" class="mono">INSTAGRAM · GITHUB · LINKEDIN · EMAIL</text>
   </g>
   
   <a href="https://www.instagram.com/iamatharva_09/" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-0">
-      <rect x="22" y="52" width="190" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <rect x="22" y="52" width="4" height="60" rx="2" fill="#e1306c"/>
-      <rect x="36" y="66" width="32" height="32" rx="7" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
       
-      <rect x="43" y="73" width="18" height="18" rx="5" fill="none" stroke="#e1306c" stroke-width="1.8"/>
-      <circle cx="52" cy="82" r="4" fill="none" stroke="#e1306c" stroke-width="1.8"/>
-      <circle cx="57" cy="77" r="1.2" fill="#e1306c"/>
-      <text x="78" y="79" font-size="13" font-weight="700" fill="#1f2328">Instagram</text>
-      <text x="78" y="95" font-size="10.5" fill="#656d76" class="mono">@iamatharva_09</text>
-      <rect x="196" y="66" width="7" height="7" rx="1.5" fill="#216e39" class="btn-dot bd-0"/>
+      <rect x="36" y="73" width="18" height="18" rx="5" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+      <circle cx="45" cy="82" r="4" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+      <circle cx="50" cy="77" r="1.2" fill="#DC2626"/>
+      <text x="78" y="79" font-size="13" font-weight="700" fill="#171717">Instagram</text>
+      <text x="78" y="95" font-size="10.5" fill="#737373" class="mono">@iamatharva_09</text>
+      <rect x="196" y="66" width="7" height="7" rx="1.5" fill="#991B1B" class="btn-dot bd-0"/>
     </g>
   </a>
   
   <a href="https://github.com/AtharvaDhakne-09" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-1">
-      <rect x="224" y="52" width="190" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <rect x="224" y="52" width="4" height="60" rx="2" fill="#216e39"/>
-      <rect x="238" y="66" width="32" height="32" rx="7" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
       
-      <path d="M 254 74 C 249.5 74 246 77.5 246 82 C 246 85.6 248.3 88.6 251.5 89.7 C 251.9 89.8 252.1 89.5 252.1 89.2 L 252.1 87.5 C 249.8 88 249.3 86.4 249.3 86.4 C 248.9 85.5 248.4 85.2 248.4 85.2 C 247.7 84.7 248.5 84.7 248.5 84.7 C 249.3 84.8 249.7 85.6 249.7 85.6 C 250.4 86.8 251.6 86.5 252.1 86.3 C 252.2 85.7 252.4 85.3 252.7 85.1 C 250.9 84.9 249 84.2 249 81.1 C 249 80.2 249.3 79.5 249.8 78.9 C 249.7 78.7 249.4 77.9 249.9 76.8 C 249.9 76.8 250.6 76.6 252.1 77.6 C 252.7 77.4 253.4 77.3 254 77.3 C 254.6 77.3 255.3 77.4 255.9 77.6 C 257.4 76.6 258.1 76.8 258.1 76.8 C 258.6 77.9 258.3 78.7 258.2 78.9 C 258.7 79.5 259 80.2 259 81.1 C 259 84.2 257.1 84.9 255.3 85.1 C 255.6 85.4 255.9 86 255.9 86.8 L 255.9 89.2 C 255.9 89.5 256.1 89.8 256.5 89.7 C 259.7 88.6 262 85.6 262 82 C 262 77.5 258.5 74 254 74 Z" fill="#216e39"/>
-      <text x="280" y="79" font-size="13" font-weight="700" fill="#1f2328">GitHub</text>
-      <text x="280" y="95" font-size="10.5" fill="#656d76" class="mono">@AtharvaDhakne-09</text>
-      <rect x="398" y="66" width="7" height="7" rx="1.5" fill="#216e39" class="btn-dot bd-1"/>
+      <path d="M 247 74 C 242.5 74 239 77.5 239 82 C 239 85.6 241.3 88.6 244.5 89.7 C 244.9 89.8 245.1 89.5 245.1 89.2 L 245.1 87.5 C 242.8 88 242.3 86.4 242.3 86.4 C 241.9 85.5 241.4 85.2 241.4 85.2 C 240.7 84.7 241.5 84.7 241.5 84.7 C 242.3 84.8 242.7 85.6 242.7 85.6 C 243.4 86.8 244.6 86.5 245.1 86.3 C 245.2 85.7 245.4 85.3 245.7 85.1 C 243.9 84.9 242 84.2 242 81.1 C 242 80.2 242.3 79.5 242.8 78.9 C 242.7 78.7 242.4 77.9 242.9 76.8 C 242.9 76.8 243.6 76.6 245.1 77.6 C 245.7 77.4 246.4 77.3 247 77.3 C 247.6 77.3 248.3 77.4 248.9 77.6 C 250.4 76.6 251.1 76.8 251.1 76.8 C 251.6 77.9 251.3 78.7 251.2 78.9 C 251.7 79.5 252 80.2 252 81.1 C 252 84.2 250.1 84.9 248.3 85.1 C 248.6 85.4 248.9 86 248.9 86.8 L 248.9 89.2 C 248.9 89.5 249.1 89.8 249.5 89.7 C 252.7 88.6 255 85.6 255 82 C 255 77.5 251.5 74 247 74 Z" fill="#DC2626"/>
+      <text x="280" y="79" font-size="13" font-weight="700" fill="#171717">GitHub</text>
+      <text x="280" y="95" font-size="10.5" fill="#737373" class="mono">@AtharvaDhakne-09</text>
+      <rect x="398" y="66" width="7" height="7" rx="1.5" fill="#991B1B" class="btn-dot bd-1"/>
     </g>
   </a>
   
   <a href="https://www.linkedin.com/in/atharva-dhakne-0b2466379/" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-2">
-      <rect x="426" y="52" width="190" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <rect x="426" y="52" width="4" height="60" rx="2" fill="#0a66c2"/>
-      <rect x="440" y="66" width="32" height="32" rx="7" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
       
-      <rect x="447" y="73" width="18" height="18" rx="3.5" fill="none" stroke="#0a66c2" stroke-width="1.8"/>
-      <text x="456" y="86.5" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0a66c2">in</text>
-      <text x="482" y="79" font-size="13" font-weight="700" fill="#1f2328">LinkedIn</text>
-      <text x="482" y="95" font-size="10.5" fill="#656d76" class="mono">atharvadhakne</text>
-      <rect x="600" y="66" width="7" height="7" rx="1.5" fill="#216e39" class="btn-dot bd-2"/>
+      <rect x="440" y="73" width="18" height="18" rx="3.5" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+      <text x="449" y="86.5" font-size="11.5" font-weight="800" text-anchor="middle" fill="#DC2626">in</text>
+      <text x="482" y="79" font-size="13" font-weight="700" fill="#171717">LinkedIn</text>
+      <text x="482" y="95" font-size="10.5" fill="#737373" class="mono">atharvadhakne</text>
+      <rect x="600" y="66" width="7" height="7" rx="1.5" fill="#991B1B" class="btn-dot bd-2"/>
     </g>
   </a>
   
   <a href="mailto:atharvadhakne09@gmail.com" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-3">
-      <rect x="628" y="52" width="190" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <rect x="628" y="52" width="4" height="60" rx="2" fill="#d29922"/>
-      <rect x="642" y="66" width="32" height="32" rx="7" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
       
-      <rect x="649" y="75" width="18" height="14" rx="2.5" fill="none" stroke="#d29922" stroke-width="1.8"/>
-      <path d="M 650.5 76.5 L 658 83 L 665.5 76.5" fill="none" stroke="#d29922" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="684" y="79" font-size="13" font-weight="700" fill="#1f2328">Email</text>
-      <text x="684" y="95" font-size="10.5" fill="#656d76" class="mono">atharvadhakne0...</text>
-      <rect x="802" y="66" width="7" height="7" rx="1.5" fill="#216e39" class="btn-dot bd-3"/>
+      <rect x="642" y="75" width="18" height="14" rx="2.5" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+      <path d="M 643.5 76.5 L 651 83 L 658.5 76.5" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="684" y="79" font-size="13" font-weight="700" fill="#171717">Email</text>
+      <text x="684" y="95" font-size="10.5" fill="#737373" class="mono">atharvadhakne0...</text>
+      <rect x="802" y="66" width="7" height="7" rx="1.5" fill="#991B1B" class="btn-dot bd-3"/>
     </g>
   </a>
   

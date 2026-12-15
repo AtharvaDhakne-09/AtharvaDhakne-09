@@ -31,15 +31,12 @@ const LINK_META = {
 
 function renderLinkButton(theme, key, link, x, y, w, h, idx) {
   const meta = LINK_META[key] || { color: theme.accent, icon: () => '' };
-  const accent = key === 'github' ? theme.greens[4] : meta.color;
+  const accent = theme.accent; // monochrome red across all links
 
   return `
   <a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">
     <g class="link-btn lb-${idx}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-      <rect x="${x}" y="${y}" width="4" height="${h}" rx="2" fill="${accent}"/>
-      <rect x="${x + 14}" y="${y + 14}" width="32" height="32" rx="7" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-      ${meta.icon(x + 21, y + 21, accent)}
+      ${meta.icon(x + 14, y + 21, accent)}
       <text x="${x + 56}" y="${y + 27}" font-size="13" font-weight="700" fill="${theme.text}">${esc(link.label || key)}</text>
       <text x="${x + 56}" y="${y + 43}" font-size="10.5" fill="${theme.muted}" class="mono">${esc(truncate(link.handle || '', 17))}</text>
       <rect x="${x + w - 16}" y="${y + 14}" width="7" height="7" rx="1.5" fill="${theme.greens[4]}" class="btn-dot bd-${idx}"/>
