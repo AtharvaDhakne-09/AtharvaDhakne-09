@@ -9,29 +9,29 @@
       "hash": "a1f4c92",
       "branch": "HEAD -> main",
       "color": "green",
-      "title": "Software Engineer & Open Source Builder",
-      "detail": "Crafting full-stack web apps, APIs, and automation tools"
+      "title": "AI & Systems Engineer | Security-Minded Builder",
+      "detail": "Building intelligent agents, secure networks, and cloud-native tools"
     },
     {
       "hash": "7d3e81b",
       "branch": "feat/stack",
       "color": "blue",
-      "title": "Focused on TypeScript, Python, Node.js & Cloud",
-      "detail": "Designing resilient backends and crisp developer experiences"
+      "title": "Focused on Agentic AI, Cloud & Cybersecurity",
+      "detail": "Designing autonomous workflows and resilient infrastructure"
     },
     {
       "hash": "4c92b05",
       "branch": "feat/explore",
       "color": "purple",
-      "title": "Exploring AI Agents, Distributed Systems & DevOps",
-      "detail": "Turning complex workflows into reliable, automated pipelines"
+      "title": "Exploring AI/ML, Network Telemetry & Observability",
+      "detail": "Turning complex data into secure, automated pipelines"
     },
     {
       "hash": "1e08a7f",
       "branch": "origin/main",
       "color": "amber",
       "title": "Always shipping, learning & collaborating",
-      "detail": "Open to interesting engineering problems & open-source collabs"
+      "detail": "Open to AI agents, cloud security & open-source collabs"
     }
   ],
   "stack": [
@@ -44,12 +44,6 @@
     { "name": "Docker", "icon": "dkr", "badge": "DKR", "level": 4 },
     { "name": "Networking", "icon": "net", "badge": "NET", "level": 4 }
   ],
-  "fallbackStreak": {
-    "totalContributions": 1248,
-    "longestStreak": 47,
-    "longestStreakRange": "Aug 12 - Sep 27",
-    "currentStreak": 14
-  },
   "projects": [
     {
       "name": "Plastic-Segregation",

@@ -133,6 +133,19 @@ function generateHeader(theme, data) {
     }
   `;
 
+  // Quote starts after the monospace handle + a fixed gap so the two never
+  // touch (standard mono advance = 0.6em; Consolas is ~0.54em, so this is safe).
+  // Tagline is truncated to whatever fits before the card's inner right edge.
+  const subtitle = (() => {
+    const handle = config.handle || '@' + (config.username || '');
+    const usernameX = 274;
+    const GAP = 14;
+    const quoteX = Math.round(usernameX + handle.length * 13 * 0.6 + GAP);
+    const cardRightInner = 242 + 578 - 14; // card x=242 w=578, 14px inner padding
+    const maxQuoteChars = Math.max(10, Math.floor((cardRightInner - quoteX) / (12.5 * 0.55)));
+    return { handle, usernameX, quoteX, maxQuoteChars };
+  })();
+
   const body = `
   <!-- 40x40 Avatar Photo Grid -->
   <rect x="18" y="24" width="211" height="211" rx="10" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
@@ -150,8 +163,8 @@ function generateHeader(theme, data) {
   <!-- Profile Subtitle & Status -->
   <rect x="242" y="196" width="578" height="44" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
   <rect x="256" y="212" width="10" height="10" rx="2" fill="${theme.greens[4]}" class="cursor-blink"/>
-  <text x="274" y="222" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(config.handle || '@' + config.username)}</text>
-  <text x="394" y="222" font-size="12.5" fill="${theme.muted}">${esc(truncate(config.tagline, 58))}</text>
+  <text x="${subtitle.usernameX}" y="222" font-size="13" font-weight="700" fill="${theme.accent}" class="mono">${esc(subtitle.handle)}</text>
+  <text x="${subtitle.quoteX}" y="222" font-size="12.5" fill="${theme.muted}">${esc(truncate(config.tagline, subtitle.maxQuoteChars))}</text>
   `;
 
   return wrapSvg({

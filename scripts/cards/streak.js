@@ -64,7 +64,7 @@ function generateStreak(theme, data) {
   const streakRangeLabel =
     cal.longestStart >= 0 && cal.longestEnd >= 0 && paddedDays[cal.longestStart] && paddedDays[cal.longestEnd]
       ? `${paddedDays[cal.longestStart].date} -> ${paddedDays[cal.longestEnd].date}`
-      : (data.config.fallbackStreak?.longestStreakRange || 'Past 12 months');
+      : 'Past 12 months';
 
   const css = `
     .streak-day {

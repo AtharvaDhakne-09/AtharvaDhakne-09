@@ -25,8 +25,10 @@ async function main() {
 
   let ghData;
   if (offline) {
+    // Preview only: synthetic calendar. The default (online) path requires
+    // GITHUB_TOKEN and uses live GraphQL contribution data (see github-api.js).
     ghData = {
-      calendar: buildFallbackCalendar(config.username, config.fallbackStreak),
+      calendar: buildFallbackCalendar(config.username),
       projects: [...config.projects],
       avatarBuffer: null,
       source: 'offline-config',

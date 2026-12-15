@@ -115,42 +115,76 @@ function buildFallbackCalendar(username, fallbackStreak) {
   };
 }
 
-async function fetchJson(url, headers = {}) {
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'profile-readme-svg-generator',
-      Accept: 'application/vnd.github+json',
-      ...headers,
-    },
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  return res.json();
+const LEVEL_MAP = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
+
+function levelFromCount(count) {
+  if (!count || count <= 0) return 0;
+  if (count <= 3) return 1;
+  if (count <= 6) return 2;
+  if (count <= 9) return 3;
+  return 4;
 }
 
-function fetchGitHubDataDefault(config) {
+// Build the calendar object (days, totals, streaks) from a live GraphQL
+// contributionsCollection response. Returns null if no day data is present.
+function buildCalendarFromGraphQL(contributionsCollection) {
+  const cal = contributionsCollection?.contributionCalendar;
+  if (!cal) return null;
+
+  const days = [];
+  for (const week of cal.weeks || []) {
+    for (const d of week.contributionDays || []) {
+      days.push({
+        date: d.date,
+        count: d.contributionCount || 0,
+        // Prefer GitHub's own intensity level (matches the profile graph);
+        // fall back to count quartiles when the level is absent.
+        level: LEVEL_MAP[d.contributionLevel] ?? levelFromCount(d.contributionCount || 0),
+      });
+    }
+  }
+  if (!days.length) return null;
+
+  const trimmed = days.slice(-364); // 52 weeks shown on the card
+  const streakInfo = computeStreaks(trimmed);
   return {
-    calendar: buildFallbackCalendar(config.username, config.fallbackStreak),
-    projects: [...(config.projects || [])],
-    avatarBuffer: null,
-    source: 'fallback-config',
+    days: trimmed,
+    totalContributions:
+      cal.totalContributions ?? trimmed.reduce((sum, d) => sum + d.count, 0),
+    longestStreak: streakInfo.longest,
+    longestStart: streakInfo.longestStart,
+    longestEnd: streakInfo.longestEnd,
+    currentStreak: streakInfo.currentStreak,
   };
 }
 
 async function fetchGitHubData(config) {
   const username = config.username;
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-  const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-  let { calendar, projects, avatarBuffer, source } = fetchGitHubDataDefault(config);
-
+  if (!token) {
+    throw new Error(
+      '[github] GITHUB_TOKEN is not set. The contributions calendar uses live GitHub ' +
+        'GraphQL data and requires an auth token. Set GITHUB_TOKEN locally, or ' +
+        'secrets.GITHUB_TOKEN in GitHub Actions. (Use `node scripts/generate-svgs.js ' +
+        '--offline` only for a synthetic preview.)'
+    );
+  }
   if (!username) {
-    return { calendar, projects, avatarBuffer, source };
+    throw new Error('[github] profile.config.json is missing "username"; cannot query the GraphQL contributions calendar.');
   }
 
-  // Try fetching avatar PNG (no token required)
+  const headers = { Authorization: `Bearer ${token}` };
+  let avatarBuffer = null;
+  let projects = [...(config.projects || [])];
+
+  // Avatar is best-effort only; a failure never blocks the calendar.
   try {
     const avatarRes = await fetch(`https://github.com/${encodeURIComponent(username)}.png?size=80`, {
       headers: { 'User-Agent': 'profile-readme-svg-generator' },
@@ -163,142 +197,93 @@ async function fetchGitHubData(config) {
     console.warn(`[github] Avatar fetch skipped: ${err.message}`);
   }
 
-  // Try GraphQL first if GITHUB_TOKEN is available (gives repos + full year calendar)
-  if (token) {
-    try {
-      const query = `
-        query($login: String!) {
-          user(login: $login) {
-            repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
-              totalCount
-              nodes {
-                name
-                description
-                url
-                stargazerCount
-                forkCount
-                primaryLanguage { name color }
-              }
-            }
-            contributionsCollection {
-              contributionCalendar {
-                totalContributions
-                weeks {
-                  contributionDays {
-                    date
-                    contributionCount
-                    contributionLevel
-                  }
-                }
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
+          totalCount
+          nodes {
+            name
+            description
+            url
+            stargazerCount
+            forkCount
+            primaryLanguage { name color }
+          }
+        }
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                color
+                contributionLevel
               }
             }
           }
-        }`;
-
-      const gqlRes = await fetch('https://api.github.com/graphql', {
-        method: 'POST',
-        headers: {
-          ...headers,
-          'Content-Type': 'application/json',
-          'User-Agent': 'profile-readme-svg-generator',
-        },
-        body: JSON.stringify({ query, variables: { login: username } }),
-        signal: AbortSignal.timeout(10000),
-      });
-
-      if (gqlRes.ok) {
-        const gqlJson = await gqlRes.json();
-        const user = gqlJson?.data?.user;
-        if (user) {
-          const repos = user.repositories?.nodes || [];
-          const cc = user.contributionsCollection;
-
-          const levelMap = {
-            NONE: 0,
-            FIRST_QUARTILE: 1,
-            SECOND_QUARTILE: 2,
-            THIRD_QUARTILE: 3,
-            FOURTH_QUARTILE: 4,
-          };
-          const days = [];
-          for (const week of cc?.contributionCalendar?.weeks || []) {
-            for (const d of week.contributionDays || []) {
-              days.push({
-                date: d.date,
-                count: d.contributionCount,
-                level: levelMap[d.contributionLevel] ?? 0,
-              });
-            }
-          }
-          if (days.length > 0) {
-            const trimmed = days.slice(-364);
-            const streakInfo = computeStreaks(trimmed);
-            calendar = {
-              days: trimmed,
-              totalContributions: cc.contributionCalendar.totalContributions,
-              longestStreak: streakInfo.longest,
-              longestStart: streakInfo.longestStart,
-              longestEnd: streakInfo.longestEnd,
-              currentStreak: streakInfo.currentStreak,
-            };
-          }
-
-          if (repos.length > 0 && config.useLiveTopRepos) {
-            projects = repos.map((r) => ({
-              name: r.name,
-              description: r.description || 'Repository on GitHub',
-              language: r.primaryLanguage?.name || 'Code',
-              languageColor: r.primaryLanguage?.color || '#8b949e',
-              stars: r.stargazerCount || 0,
-              forks: r.forkCount || 0,
-              url: r.url,
-            }));
-          }
-
-          source = 'github-graphql';
-          return { calendar, projects, avatarBuffer, source };
         }
       }
-    } catch (err) {
-      console.warn(`[github] GraphQL fetch failed, trying REST fallback: ${err.message}`);
-    }
-  }
+    }`;
 
-  // Public REST fallback (works without token if user exists & network is online)
+  let gqlRes;
   try {
-    await fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`, headers);
-    const reposJson = await fetchJson(
-      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&type=owner&sort=updated`,
-      headers
-    );
-    if (Array.isArray(reposJson)) {
-      const nonForks = reposJson.filter((r) => !r.fork);
-
-      if (nonForks.length > 0 && config.useLiveTopRepos) {
-        const topByStars = [...nonForks].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-        projects = topByStars.map((r) => ({
-          name: r.name,
-          description: r.description || 'Repository on GitHub',
-          language: r.language || 'Code',
-          languageColor: LANG_COLORS[r.language] || '#8b949e',
-          stars: r.stargazers_count || 0,
-          forks: r.forks_count || 0,
-          url: r.html_url,
-        }));
-      }
-
-      source = 'github-rest';
-    }
+    gqlRes = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+        'User-Agent': 'profile-readme-svg-generator',
+      },
+      body: JSON.stringify({ query, variables: { login: username } }),
+      signal: AbortSignal.timeout(10000),
+    });
   } catch (err) {
-    console.warn(`[github] REST fetch skipped (${err.message}); using profile.config.json fallback data.`);
+    throw new Error(`[github] GraphQL request to api.github.com failed (${err.message}). No contributions calendar was generated.`);
+  }
+  if (!gqlRes.ok) {
+    throw new Error(
+      `[github] GraphQL request failed with HTTP ${gqlRes.status}. Check that GITHUB_TOKEN is valid and has access to read contributions for ${username}; no calendar was generated.`
+    );
   }
 
-  return { calendar, projects, avatarBuffer, source };
+  const gqlJson = await gqlRes.json();
+  if (gqlJson.errors?.length) {
+    throw new Error(`[github] GraphQL errors: ${gqlJson.errors.map((e) => e.message).join('; ')}`);
+  }
+  const user = gqlJson?.data?.user;
+  if (!user) {
+    throw new Error(`[github] GraphQL returned no user for login "${username}".`);
+  }
+
+  const calendar = buildCalendarFromGraphQL(user.contributionsCollection);
+  if (!calendar) {
+    throw new Error('[github] GraphQL response contained no contributionCalendar day data; no calendar was generated.');
+  }
+
+  if (config.useLiveTopRepos) {
+    const repos = user.repositories?.nodes || [];
+    if (repos.length > 0) {
+      projects = repos.map((r) => ({
+        name: r.name,
+        description: r.description || 'Repository on GitHub',
+        language: r.primaryLanguage?.name || 'Code',
+        languageColor: r.primaryLanguage?.color || '#8b949e',
+        stars: r.stargazerCount || 0,
+        forks: r.forkCount || 0,
+        url: r.url,
+      }));
+    }
+  }
+
+  return { calendar, projects, avatarBuffer, source: 'github-graphql' };
 }
 
 module.exports = {
   fetchGitHubData,
   buildFallbackCalendar,
+  buildCalendarFromGraphQL,
   computeStreaks,
   LANG_COLORS,
 };
