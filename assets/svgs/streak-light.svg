@@ -43,7 +43,7 @@
   <g class="card-header">
     <rect x="20" y="19" width="9" height="9" rx="1.5" fill="#991B1B"/>
     <text x="38" y="28" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="#171717" class="mono">contributions.calendar --highlight-streak</text>
-    <text x="820" y="28" font-size="11" text-anchor="end" fill="#737373" class="mono">31 CONTRIBUTIONS</text>
+    <text x="820" y="28" font-size="11" text-anchor="end" fill="#737373" class="mono">32 CONTRIBUTIONS</text>
   </g>
   <rect x="32" y="66" width="12" height="12" rx="2.5" fill="#EDEDED" opacity="0.82"/>
   <rect x="32" y="81" width="12" height="12" rx="2.5" fill="#EDEDED" opacity="0.82"/>
@@ -412,7 +412,7 @@
 
   <!-- Streak Summary (borderless text) -->
   <text x="32" y="207" font-size="10" font-weight="600" fill="#737373" class="mono">YEAR CONTRIBUTIONS</text>
-  <text x="32" y="223" font-size="14" font-weight="800" fill="#171717" class="mono">31</text>
+  <text x="32" y="223" font-size="14" font-weight="800" fill="#171717" class="mono">32</text>
 
   <rect x="292" y="195" width="9" height="9" rx="1.5" fill="#991B1B"/>
   <text x="308" y="203" font-size="10" font-weight="600" fill="#DC2626" class="mono">LONGEST STREAK</text>
