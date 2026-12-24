@@ -66,8 +66,8 @@
 
     <g class="stack-tile st-4">
       <rect x="32" y="139" width="40" height="40" rx="7" fill="#00F0FF"/>
-      <text x="52" y="164" font-size="12" font-weight="800" text-anchor="middle" fill="#06202A" class="mono">OPS</text>
-      <text x="82" y="155" font-size="13" font-weight="600" fill="#0F172A">DevOps</text>
+      <text x="52" y="164" font-size="12" font-weight="800" text-anchor="middle" fill="#06202A" class="mono">C++</text>
+      <text x="82" y="155" font-size="13" font-weight="600" fill="#0F172A">C++</text>
       <rect x="82" y="167" width="8" height="8" rx="1.5" fill="#7DD3FC"/><rect x="93" y="167" width="8" height="8" rx="1.5" fill="#0284C7"/><rect x="104" y="167" width="8" height="8" rx="1.5" fill="#7C3AED"/><rect x="115" y="167" width="8" height="8" rx="1.5" fill="#DB2777"/><rect x="126" y="167" width="8" height="8" rx="1.5" fill="#DB2777"/>
     </g>
 
@@ -80,8 +80,8 @@
 
     <g class="stack-tile st-6">
       <rect x="436" y="139" width="40" height="40" rx="7" fill="#0284C7"/>
-      <text x="456" y="164" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">DKR</text>
-      <text x="486" y="155" font-size="13" font-weight="600" fill="#0F172A">Docker</text>
+      <text x="456" y="164" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" class="mono">OPS</text>
+      <text x="486" y="155" font-size="13" font-weight="600" fill="#0F172A">DevOps</text>
       <rect x="486" y="167" width="8" height="8" rx="1.5" fill="#7DD3FC"/><rect x="497" y="167" width="8" height="8" rx="1.5" fill="#0284C7"/><rect x="508" y="167" width="8" height="8" rx="1.5" fill="#7C3AED"/><rect x="519" y="167" width="8" height="8" rx="1.5" fill="#DB2777"/><rect x="530" y="167" width="8" height="8" rx="1.5" fill="#E6EEF7"/>
     </g>
 
