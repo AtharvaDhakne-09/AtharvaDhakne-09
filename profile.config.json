@@ -45,7 +45,7 @@
     { "name": "AI / ML", "icon": "ai", "badge": "AI", "level": 5 },
     { "name": "Agentic AI", "icon": "agt", "badge": "AGT", "level": 5 },
     { "name": "Cloud", "icon": "cld", "badge": "CLD", "level": 4 },
-    { "name": "Python", "icon": "py", "badge": "PY", "level": 5 },
+    { "name": "DevOps", "icon": "ops", "badge": "OPS", "level": 5 },
     { "name": "Linux", "icon": "lnx", "badge": "LNX", "level": 5 },
     { "name": "Docker", "icon": "dkr", "badge": "DKR", "level": 4 },
     { "name": "Networking", "icon": "net", "badge": "NET", "level": 4 }

@@ -66,8 +66,8 @@
 
     <g class="stack-tile st-4">
       <rect x="32" y="139" width="40" height="40" rx="7" fill="#00F0FF"/>
-      <text x="52" y="164" font-size="15" font-weight="800" text-anchor="middle" fill="#06202A" class="mono">PY</text>
-      <text x="82" y="155" font-size="13" font-weight="600" fill="#E6F1FF">Python</text>
+      <text x="52" y="164" font-size="12" font-weight="800" text-anchor="middle" fill="#06202A" class="mono">OPS</text>
+      <text x="82" y="155" font-size="13" font-weight="600" fill="#E6F1FF">DevOps</text>
       <rect x="82" y="167" width="8" height="8" rx="1.5" fill="#0E7490"/><rect x="93" y="167" width="8" height="8" rx="1.5" fill="#00F0FF"/><rect x="104" y="167" width="8" height="8" rx="1.5" fill="#FF2E93"/><rect x="115" y="167" width="8" height="8" rx="1.5" fill="#39FF14"/><rect x="126" y="167" width="8" height="8" rx="1.5" fill="#39FF14"/>
     </g>
 

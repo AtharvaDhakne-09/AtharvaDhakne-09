@@ -15,6 +15,8 @@ const TOOL_ICONS = {
   cloud: { bg: '#0284C7', fg: '#ffffff', glyph: 'CLD' },
   py: { bg: '#00F0FF', fg: '#06202A', glyph: 'PY' },
   python: { bg: '#00F0FF', fg: '#06202A', glyph: 'PY' },
+  ops: { bg: '#00F0FF', fg: '#06202A', glyph: 'OPS' },
+  devops: { bg: '#00F0FF', fg: '#06202A', glyph: 'OPS' },
   lnx: { bg: '#39FF14', fg: '#0B1F05', glyph: 'LNX' },
   linux: { bg: '#39FF14', fg: '#0B1F05', glyph: 'LNX' },
   dkr: { bg: '#0284C7', fg: '#ffffff', glyph: 'DKR' },
